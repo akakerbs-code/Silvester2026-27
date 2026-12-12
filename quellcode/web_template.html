@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerup Silvester 2026/27</title>
+<meta name="claude:search" content="Interaktiver Urlaubsführer für einen Familienurlaub über Silvester in Jerup an der Nordspitze Dänemarks. Man klickt sich durch Kapitel zu Restaurants, Einkaufen, Feuerwerksregeln, Ausflugszielen, Wetter und Tagesplänen, öffnet Detailkarten mit QR-Code und Kartenlink. Nachtblaue Titelseite mit animiertem Feuerwerk, helle Kapitel mit gezeichneten Illustrationen. Reiseführer, Ferienhaus-Guide, Silvester-Planer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f7,#0c1d27);--card:light-dark(#ffffff,#132c3a);--ink:light-dark(#17323a,#e7f0f1);--mut:light-dark(#587077,#9db4bb);--line:light-dark(#d9e4e5,#22455a);--sea:light-dark(#1d4e5a,#7cc3cf);--yel:#f0b429;--red:light-dark(#b8432f,#ef8a76);--fog:light-dark(#e6eff0,#173646);--night:#0f2836}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Familjen Grotesk',Inter,sans-serif;line-height:1.08;margin:0}
+a{color:var(--sea)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.day,.tl li{opacity:1!important;transform:none!important}.rings circle.r{transform:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.brand{font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-weight:700;font-size:19px;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand span{color:var(--yel)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;transition:.25s}
+.tab[aria-current=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.prog{height:3px;background:var(--yel);width:0;transition:width .5s}
+</style>
+<header class="top"><div class="in"><a class="brand" href="#start">Jerup <span>26/27</span></a><nav class="tabs" id="tabs" aria-label="Kapitel"></nav></div><div class="prog" id="prog"></div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:0 16px 120px}
+.ch{display:none;padding-top:22px}
+.ch.on{display:block;animation:chIn .55s cubic-bezier(.2,.8,.2,1)}
+.ch.on.back{animation-name:chBack}
+@keyframes chIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes chBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.kick{font-size:14px;font-weight:600;color:var(--red);margin-bottom:6px}
+.ch>h2{font-size:clamp(32px,5vw,48px);margin-bottom:10px}
+.lead{max-width:68ch;color:var(--mut);margin:0 0 20px}
+.rev{opacity:0;transform:translateY(18px)}
+.ch.on .rev{animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*60ms + 120ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.st-ok{background:#d6ebdf;color:#1f5a3a}.st-uc{background:#fbe8bf;color:#6e4a00}.st-cl{background:#f6d6ce;color:#8c2a1b}
+</style>
+<main id="main">
+
+<style>
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:var(--night);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;min-height:min(78vh,640px);display:grid;align-items:end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.hov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,40,54,.92),rgba(15,40,54,.45) 60%,rgba(15,40,54,.2)),linear-gradient(transparent 50%,rgba(15,40,54,.9))}
+.hcred{position:absolute;right:12px;top:10px;font-size:11px;color:#c6d6db;z-index:2}
+.people{position:absolute;right:6%;bottom:6%;width:min(46%,380px);height:auto}
+.hero .beach{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#1c3f55,#1c3f55 30%,#c9b893 30%)}
+.hero .txt{position:relative;padding:28px 24px 15%;max-width:1240px;width:100%;margin:auto}
+.hero .kick{color:var(--yel)}
+.hero h1{font-size:clamp(44px,9vw,96px);letter-spacing:-.02em}
+.hero h1 em{display:block;font-style:normal;color:var(--yel);font-size:.52em;margin-top:6px}
+.hero p{max-width:56ch;color:#d4e3e7;font-size:17px}
+.hero h1,.hero p,.hero .kick{text-shadow:0 2px 14px rgba(8,22,30,.9)}
+@media(max-width:600px){.dots{display:none!important}.cd b{font-size:24px}}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 20px;max-width:400px}
+.cd div{background:rgba(15,40,54,.6);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 4px;text-align:center}
+.cd b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:30px;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;color:#bcd0d5}
+.go{background:var(--yel);color:#17323a;border:0;border-radius:999px;padding:14px 22px;font-weight:700;min-height:48px;transition:transform .2s}
+.go:hover{transform:translateY(-2px) scale(1.03)}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin:26px 0}
+.qk{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;transition:transform .25s,box-shadow .25s}
+.qk:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.qk .ill,.qk img{display:block;width:100%;height:96px;object-fit:cover}
+.qk b{display:block;padding:10px 14px 2px;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:18px}
+.qk span{display:block;padding:0 14px 12px;font-size:13px;color:var(--mut)}
+.mapw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:10px}
+@media(max-width:820px){.mapw{grid-template-columns:minmax(0,1fr)}}
+.radmap{width:100%;border-radius:20px;display:block;font-family:Inter,sans-serif}
+.radmap .pt{cursor:pointer}
+.radmap .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.radmap .pt:hover circle:last-of-type,.radmap .pt:focus circle:last-of-type{r:8}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}100%{transform:scale(2.2);opacity:0}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:-1px}
+.facts{display:grid;gap:10px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.fact b{font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:26px;color:var(--sea);min-width:84px}
+.fact.sos{background:#b8432f;color:#fff;border:0}.fact.sos b{color:#fff}
+</style>
+<section class="ch" id="c-start" data-t="Start">
+ <div class="hero"><img class="hbg" id="hbg" alt=""><div class="hov"></div><canvas id="fw1" aria-hidden="true"></canvas><span class="hcred" id="hcred"></span><div class="beach"></div><svg class="people" viewBox="0 0 330 46" aria-hidden="true"><g fill="#0b1f2b"><g transform="translate(20 6)"><circle cx="0" cy="8" r="4.5"/><rect x="-5" y="15" width="10" height="16" rx="4"/></g><g transform="translate(46 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(72 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(98 6)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(124 0)"><circle cx="0" cy="8" r="4.5"/><rect x="-5" y="15" width="10" height="16" rx="4"/></g><g transform="translate(150 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(176 6)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(202 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(228 0)"><circle cx="0" cy="8" r="4.5"/><rect x="-5" y="15" width="10" height="16" rx="4"/></g><g transform="translate(254 6)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(280 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g><g transform="translate(306 0)"><circle cx="0" cy="8" r="6"/><rect x="-5" y="15" width="10" height="24" rx="4"/></g></g></svg>
+  <div class="txt"><p class="kick">Familienurlaub · 12 Personen · Ferienhaus in Strandnähe</p>
+  <h1>Jerup<em>Silvester 2026/27</em></h1>
+  <p>Euer Urlaubsführer für die Nordspitze Dänemarks: Essen, Einkaufen, Feuerwerk, Ausflüge und Wetter im Umkreis von 30 km. Tippe dich durch die Kapitel.</p>
+  <div class="cd" id="cd" aria-live="polite"><div><b id="cdd">–</b><span>Tage</span></div><div><b id="cdh">–</b><span>Stunden</span></div><div><b id="cdm">–</b><span>Minuten</span></div><div><b id="cds">–</b><span>Sekunden</span></div></div>
+  <button class="go" data-go="1">Los geht’s →</button></div></div>
+ <div class="quick" id="quick"></div>
+ <p class="kick rev">Übersicht</p><h2 class="rev" style="font-size:32px;margin-bottom:12px">Alles im 30-km-Radius</h2>
+ <div class="mapw"><div class="rev" style="--i:2"><!--__MAP__--><div class="legend"><span style="--c:#b8432f">Essen</span><span style="--c:#2f6f7a">Einkaufen</span><span style="--c:#3f7f4f">Ausflüge</span><span style="--c:#8a5cc2">Feuerwerk</span><span style="--c:#f0b429">Ferienhaus Jerup</span></div><p class="lead" style="font-size:13px;margin-top:6px">Punkte antippen für Details. Kreise = Luftlinie; Küstenlinie nur skizziert.</p></div>
+ <div class="facts"><div class="fact rev" style="--i:3"><b>09:01</b><span>Sonnenaufgang am 31.12. – und um 15:40 Uhr ist es schon wieder dunkel.</span></div><div class="fact rev" style="--i:4"><b>31.12.</b><span>Läden schließen um 15 Uhr. Am 1.1. sind sie geschlossen.</span></div><div class="fact rev" style="--i:5"><b>2 Tage</b><span>Feuerwerk ist nur am 31.12. und 1.1. erlaubt.</span></div><div class="fact rev" style="--i:6"><b>7,46</b><span>Dänische Kronen ≈ 1 Euro – alle Preise mit Umrechnung.</span></div><div class="fact sos rev" style="--i:7"><b>112</b><span>Notruf in Dänemark – Polizei, Feuerwehr, Rettung.</span></div></div></div>
+ <div class="box rev" style="margin-top:22px;--i:8"><h3>Alle Orte in Google Maps</h3><p style="margin:0 0 8px">Jede Karte hier hat einen Button „Route in Google Maps“ und einen QR-Code. Alle Orte als eine Google-Karte für die ganze Familie:</p><ol style="margin:0;padding-left:20px"><li>Die Datei <b>„Jerup Silvester Orte.kml“</b> aus dem Chat herunterladen.</li><li>Am Computer <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">google.com/maps/d</a> (Google My Maps) öffnen → <b>Neue Karte erstellen</b>.</li><li><b>Importieren</b> wählen und die KML-Datei hochladen – fertig sind alle 43 Orte in Kategorien.</li><li>Über <b>Teilen</b> an die Familie schicken; die Karte erscheint dann auch in der Google-Maps-App unter „Gespeichert → Karten“.</li></ol></div>
+</section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;transition:.2s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.c:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(10,30,40,.16)}
+.c .pic{position:relative;height:150px;overflow:hidden}
+.c .ill{width:100%;height:100%;display:block;transition:transform .6s}
+.c .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.c:hover .ill,.c:hover .pic img{transform:scale(1.07)}
+.c .km{position:absolute;top:10px;right:10px;background:#fff;color:#1d4e5a;font-weight:700;font-size:13px;border-radius:8px;padding:2px 8px}
+.c .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c h3{font-size:20px}
+.c .meta{font-size:13px;color:var(--mut)}
+.c .tg{display:flex;gap:6px;flex-wrap:wrap}
+.c .tg i{font-style:normal;font-size:12px;font-weight:600;background:var(--fog);color:var(--sea);border-radius:6px;padding:1px 8px}
+.c .tip{font-size:14px;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c .more{margin-top:auto;font-size:14px;font-weight:700;color:var(--sea)}
+.c.closed{opacity:.86}
+.c.hide{display:none}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.box{background:var(--fog);border-radius:20px;padding:18px 20px;border-top:5px solid var(--yel)}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+</style>
+<section class="ch" id="c-essen" data-t="Essen">
+ <p class="kick">Restaurants & Gastronomie</p><h2>Fisch, Steak, Meerblick – und Frühstück</h2>
+ <p class="lead">Zwischen den Jahren haben viele Lokale verkürzt geöffnet. Für 12 Personen gilt: früh reservieren und nach Feiertagszeiten fragen. Karten antippen für Adresse, Preise, QR-Code und Route.</p>
+ <div class="chips" data-for="essen"></div><div class="cards" id="g-essen"></div>
+ <div class="boxes"><div class="box rev"><h3>Essen gehen mit 12 Personen</h3><ul><li><b>Früh reservieren</b> – zwischen den Jahren sind Plätze knapp.</li><li><b>Gruppenmenü oder Buffet</b> anfragen – spart Zeit und Geld.</li><li><b>Trinkgeld</b> ist freiwillig, Bedienung ist im Preis enthalten.</li><li><b>Silvesterabend</b> am besten im Ferienhaus planen.</li></ul></div>
+ <div class="box rev" style="--i:1"><h3>Frühstück im Ferienhaus</h3><ul><li>Rundstykker & Wienerbrød am Vortag vorbestellen (für 12: ca. 25–30 Brötchen).</li><li>25./26.12. und 1.1.: Läden zu – Brot einfrieren.</li><li>Dänische Klassiker: Rugbrød, Leverpostej, Hindbærsnitte.</li></ul></div></div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin:6px 0 22px}
+@media(max-width:820px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.day{border-radius:16px;padding:12px;perspective:600px;min-height:104px;transform-origin:top;opacity:0}
+.ch.on .day{animation:flip .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*80ms + 150ms)}
+@keyframes flip{from{opacity:0;transform:rotateX(-80deg)}to{opacity:1;transform:none}}
+.day b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:18px}
+.day em{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.75}
+.day span{font-size:13px}
+.d-zu{background:#f6d6ce;color:#6d1f13}.d-auf{background:#d6ebdf;color:#1d4d33}.d-halb{background:#fbe8bf;color:#5e3f00}
+.rules{display:grid;gap:10px;margin-bottom:24px;padding:0;list-style:none}
+.rules li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:12px;padding:12px 16px}
+</style>
+<section class="ch" id="c-einkauf" data-t="Einkaufen">
+ <p class="kick">Supermärkte · Discounter · Regionales</p><h2>Einkaufen über die Feiertage</h2>
+ <p class="lead">So sind die Läden rund um Weihnachten und Neujahr geöffnet – nach dem dänischen Ladenschlussgesetz (Lukkeloven).</p>
+ <div class="cal" id="cal"></div><ul class="rules" id="shoprules"></ul>
+ <div class="cards" id="g-einkauf"></div>
+</section>
+
+<style>
+.fwhero{position:relative;border-radius:24px;overflow:hidden;background:var(--night);color:#fff;min-height:260px;display:grid;align-items:end;margin-bottom:22px}
+.fwhero canvas{position:absolute;inset:0;width:100%;height:100%}
+.fwhero .txt{position:relative;padding:24px}
+.fwhero h2{font-size:clamp(32px,5vw,48px)}
+.fwhero p{color:#d4e3e7;margin:6px 0 0;max-width:60ch}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-bottom:26px}
+.key{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.key span{font-size:13px;font-weight:700;color:var(--red)}
+.key b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:28px;color:var(--sea);margin:4px 0}
+.key p{margin:0;font-size:14px}
+.distw{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:26px;align-items:center;margin-bottom:26px}
+@media(max-width:820px){.distw{grid-template-columns:minmax(0,1fr)}}
+.rings circle.r{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.ch.on .rings circle.r{animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ch.on .rings circle.r2{animation-delay:.35s}
+@keyframes grow{to{transform:scale(1)}}
+.drow{display:grid;grid-template-columns:76px 96px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.drow b{font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:24px;color:var(--red)}
+.drow i{font-style:normal;font-weight:700;color:var(--sea);font-size:14px}
+.drow.h{font-size:12px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--sea)}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;list-style:none;padding:0}
+.safe li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 44px;position:relative}
+.safe li::before{content:"✦";position:absolute;left:16px;top:11px;color:var(--yel);font-size:18px}
+h3.sec{font-size:26px;margin:28px 0 12px}
+</style>
+<section class="ch" id="c-silvester" data-t="Silvester">
+ <div class="fwhero"><canvas id="fw2" aria-hidden="true"></canvas><div class="txt"><p class="kick" style="color:var(--yel)">Regeln in Dänemark</p><h2>Silvester & Feuerwerk</h2><p>Was erlaubt ist, wo ihr kaufen könnt und worauf ihr im Ferienhausgebiet achten müsst.</p></div></div>
+ <div class="keys" id="fwkeys"></div>
+ <div class="distw"><svg class="rings" viewBox="0 0 300 300" role="img" aria-label="Sicherheitsabstände"><circle class="r" cx="150" cy="150" r="140" fill="#f8e3c4"/><circle class="r r2" cx="150" cy="150" r="70" fill="#f2c88d"/><g transform="translate(150 150)"><path d="M-16 0 l16 -18 l16 18z" fill="#b8432f"/><rect x="-16" y="0" width="32" height="18" fill="#fff" stroke="#17323a"/></g><text x="150" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#17323a">100 m · alle Feuerwerke</text><text x="150" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#17323a">200 m · Raketen</text><text x="150" y="200" text-anchor="middle" font-size="11" fill="#17323a">Reetdach · Kiefern · Heide</text><text x="150" y="270" text-anchor="middle" font-size="11" fill="#17323a">in Windrichtung verdoppeln</text></svg>
+ <div><div class="drow h"><span>Abstand</span><span>in Windrichtung</span><span>wozu</span></div><div id="fwdist"></div><p class="lead" style="font-size:13px;margin-top:10px">Quelle: borger.dk. Über 5 m/s gilt als „Wind“ (kk.dk) – an der Küste fast immer.</p></div></div>
+ <div class="boxes" style="margin-top:0"><div class="box"><h3>Ferienhausgebiete & Strände</h3><ul id="fwhol"></ul></div><div class="box"><h3>Silvester auf Dänisch</h3><ul><li><b>18:00 Uhr</b> – Neujahrsansprache des Königs (DR1)</li><li><b>Kransekage</b> und Sekt um Mitternacht</li><li>Um Mitternacht vom Stuhl ‚ins neue Jahr‘ springen</li><li>Die Kopenhagener <b>Rathausuhr</b> zählt im TV die letzten Sekunden</li></ul></div></div>
+ <h3 class="sec">Legale Verkaufsstellen</h3><p class="lead">Verkauf gesetzlich nur vom 15. bis 31.12. – die einzelnen Öffnungszeiten sind unbestätigt. Am 31.12. schließen Läden um 15 Uhr.</p><div class="cards" id="g-fw"></div>
+ <h3 class="sec">Sicher ins neue Jahr</h3><ul class="safe" id="fwsafe"></ul>
+</section>
+
+<section class="ch" id="c-ausfluege" data-t="Ausflüge">
+ <p class="kick">Natur · Kultur · Indoor · Kinder</p><h2>Sehenswertes & Aktivitäten</h2>
+ <p class="lead">Die Natur-Highlights sind gratis und rund um die Uhr offen – am schönsten zwischen 10 und 15 Uhr. Für Regentage: Schwimmbad, Bowling, Kino und Skagens Museum (27.–30.12.).</p>
+ <div class="chips" data-for="ausflug"></div><div class="cards" id="g-ausflug"></div>
+</section>
+
+<style>
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;align-items:stretch;margin-bottom:22px}
+@media(max-width:820px){.wtop{grid-template-columns:minmax(0,1fr)}}
+.wart{border-radius:22px;overflow:hidden;position:relative;min-height:220px;background:#d7e6e8}
+.wart .ill{width:100%;height:100%;display:block}
+.wind{position:absolute;inset:0;pointer-events:none}
+.wind i{position:absolute;height:2px;background:linear-gradient(90deg,transparent,#2f6f7a,transparent);width:120px;border-radius:2px;animation:wind 2.6s linear infinite;opacity:.7}
+@keyframes wind{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+.wts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.wts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.wt b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:26px;color:var(--sea)}
+.wt span{display:block;font-size:13px;font-weight:600}.wt em{font-size:12px;color:var(--mut);font-style:normal}
+.daybar{display:flex;height:44px;border-radius:14px;overflow:hidden;background:#1c3f55}
+.daybar .lt{margin-left:37.5%;width:0;background:linear-gradient(90deg,#f4c56a,#fbe7ad,#f4c56a);display:flex;align-items:center;justify-content:center;font-weight:700;color:#17323a;white-space:nowrap;overflow:hidden;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.ch.on .daybar .lt{width:27.8%}
+.dax{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin:6px 0 20px}
+.bars{display:grid;gap:12px;margin-bottom:22px}
+.brow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;font-weight:600;font-size:14px}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr)}}
+.bb{display:grid;gap:4px}
+.bar{height:26px;border-radius:8px;width:0;display:flex;align-items:center;padding-left:10px;font-size:13px;white-space:nowrap;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .4s}
+.b1{background:#2f6f7a;color:#fff}.b2{background:#a9cdd3;color:#17323a}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.dec div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dec b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:20px;color:var(--sea);margin-bottom:4px}
+</style>
+<section class="ch" id="c-wetter" data-t="Wetter">
+ <p class="kick">Temperatur · Wind · Niederschlag</p><h2>Wetter zum Jahreswechsel</h2>
+ <div class="wtop"><div class="wart rev"><div id="wart"></div><div class="wind" aria-hidden="true"><i style="top:30%;animation-delay:0s"></i><i style="top:52%;animation-delay:.9s;width:180px"></i><i style="top:70%;animation-delay:1.6s"></i><i style="top:40%;animation-delay:2.1s;width:90px"></i></div></div><div class="wts" id="wts"></div></div>
+ <h3 class="sec" style="margin-top:0">Tageslicht am 31. Dezember</h3>
+ <div class="daybar"><div class="lt">09:01 – 15:40</div></div><div class="dax"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+ <div id="wtext" class="lead" style="max-width:75ch"></div>
+ <h3 class="sec">Klimanormalwerte Dänemark (DMI 1991–2020)</h3><div class="bars" id="wbars"></div>
+ <h3 class="sec">Welcher Tag für welches Ziel?</h3>
+ <div class="dec"><div><b>Klar & kalt</b>Grenen, Råbjerg Mile, Kirche zum Sonnenuntergang</div><div><b>Grau & trocken</b>Strandspaziergang, Hirschgehege, Skagen-Hafen</div><div><b>Regen</b>Schwimmbad, Skagens Museum, Kino</div><div><b>Sturm</b>Bowling, Kino, Brettspiele – keine Dünen!</div></div>
+</section>
+
+<style>
+.ttabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:18px}
+.ttabs .chip{flex:none}
+.trip{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.trip{grid-template-columns:minmax(0,1fr)}}
+.trip .ill{width:100%;height:220px;border-radius:16px;display:block}
+.trip h3{font-size:30px}
+.when{color:var(--red);font-weight:600;font-size:14px;margin:4px 0 12px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:73px;top:10px;bottom:10px;width:3px;background:var(--line);border-radius:2px}
+.tl li{display:grid;grid-template-columns:62px 24px minmax(0,1fr);gap:0 10px;align-items:start;padding:8px 0;opacity:0;transform:translateX(16px);animation:up2 .5s forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes up2{to{opacity:1;transform:none}}
+.tl b{font-variant-numeric:tabular-nums;color:var(--sea);font-weight:700;font-size:15px;padding-top:2px}
+.tl .dot{width:17px;height:17px;border-radius:50%;background:var(--yel);border:3px solid var(--card);box-shadow:0 0 0 2px var(--yel);margin-top:4px;position:relative;z-index:1}
+.tl .s strong{font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:19px;display:block}
+.tl .s span{display:block;font-size:14px;color:var(--mut)}
+.tl button{display:block;border:0;background:none;padding:0;text-align:left;color:inherit}
+.tl button strong{text-decoration:underline;text-decoration-color:var(--yel);text-underline-offset:4px;text-decoration-thickness:2px}
+</style>
+<section class="ch" id="c-touren" data-t="Touren">
+ <p class="kick">Fünf Pläne für die Gruppe</p><h2>Abwechslungsreiche Tagesausflüge</h2>
+ <p class="lead">Wähle einen Tag – unterstrichene Ziele öffnen die Detailkarte. Alle Uhrzeiten sind Vorschläge.</p>
+ <div class="ttabs" id="ttabs"></div><div id="trip"></div>
+</section>
+
+<style>
+.src{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:0}
+.src li{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:600px){.src li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.src b{font-weight:600}
+</style>
+<section class="ch" id="c-infos" data-t="Infos">
+ <p class="kick">Stand 12.12.2026</p><h2>Quellen & Hinweise</h2>
+ <div class="box" style="margin-bottom:22px"><h3>So liest du den Führer</h3><p><span class="st st-ok">bestätigt</span> Zeit aus aktueller Quelle · <span class="st st-uc">Zeiten unbestätigt</span> bitte vorher anrufen · <span class="st st-cl">saisonal geschlossen</span> im Winter zu</p><p style="margin-bottom:0">Entfernungen und Fahrzeiten sind berechnete Näherungswerte ab Jerup. Bewertungen stammen aus Drittportalen. Fotos: Wikimedia Commons (siehe Bildnachweise); wo kein passendes Foto existiert, eine eigene Illustration. Maßgeblich für Feuerwerk sind borger.dk und die Frederikshavn Kommune.</p></div>
+ <ul class="src" id="src"></ul><h3 class="sec">Bildnachweise</h3><p class="lead">Fotos von Wikimedia Commons unter freien Lizenzen, verkleinert und zugeschnitten. Einige zeigen Sommeraufnahmen oder die Umgebung eines Ortes.</p><ul class="src" id="cred"></ul>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nav button{white-space:nowrap;border:0;background:var(--sea);color:var(--bg);border-radius:999px;min-height:44px;min-width:44px;padding:0 18px;font-weight:700}
+.nav button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:6px;padding:0 4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:.3s}
+.dots i.on{background:var(--yel);width:22px;border-radius:4px}
+.sheet{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}
+.sheet .bgd{position:absolute;inset:0;background:rgba(5,18,26,.55);animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.sh{position:relative;background:var(--card);border-radius:24px;max-width:760px;width:100%;max-height:min(88vh,900px);overflow:auto;animation:pop .45s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.96)}}
+@media(max-width:600px){.sheet{align-items:end;padding:0}.sh{border-radius:24px 24px 0 0;max-height:90vh}@keyframes pop{from{transform:translateY(100%)}}}
+.sh .pic{height:240px;position:relative}.sh .pic .ill,.sh .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.phc{position:absolute;left:0;right:0;bottom:0;padding:18px 14px 6px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(8,22,30,.8))}
+.sh .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#17323a;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.sh .in{padding:20px 22px 24px}
+.sh h3{font-size:30px;margin:6px 0 4px}
+.sh .grid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;margin-top:14px}
+@media(max-width:600px){.sh .grid{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--mut);font-weight:600}.kv dd{margin:0}
+.qrb{text-align:center}.qrb .qr{width:150px;height:150px;display:block;margin:auto;border-radius:10px;background:#fff}
+.qrb small{color:var(--mut)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--fog);color:var(--sea)}
+.acts a.p{background:var(--yel);color:#17323a}
+.sht{display:flex;gap:6px;flex-wrap:wrap}.sht i{font-style:normal;font-size:12px;font-weight:600;background:var(--fog);color:var(--sea);border-radius:6px;padding:1px 8px}
+.tipbig{background:var(--fog);border-left:5px solid var(--yel);border-radius:12px;padding:12px 16px;margin-top:14px;font-style:italic}
+</style>
+<div class="nav"><button id="prev" aria-label="Vorheriges Kapitel">‹</button><div class="dots" id="dots"></div><button id="next">Weiter ›</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="bgd" data-close></div><div class="sh" id="sh"></div></div>
+
+<script>
+{
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId = Object.fromEntries(D.items.map(x => [x.id, x]));
+const ST = {ok:['bestätigt','st-ok'], uc:['Zeiten unbestätigt','st-uc'], closed:['saisonal geschlossen','st-cl']};
+const badge = s => `<span class="st ${ST[s][1]}">${ST[s][0]}</span>`;
+const ill = k => D.ill[k] || '';
+
+/* ---------- chapters ---------- */
+const chs = $$('.ch'), names = chs.map(c => c.id.slice(2));
+let cur = -1;
+$('#tabs').innerHTML = chs.map((c,i) => `<button class="tab" data-go="${i}">${esc(c.dataset.t)}</button>`).join('');
+$('#dots').innerHTML = chs.map(() => '<i></i>').join('');
+function show(i, push=true){
+  i = Math.max(0, Math.min(chs.length-1, i));
+  if (i === cur) return;
+  const back = i < cur; cur = i;
+  chs.forEach((c,k) => { c.classList.toggle('on', k===i); c.classList.toggle('back', back); });
+  $$('.tab').forEach((t,k) => t.setAttribute('aria-current', k===i));
+  $$('#dots i').forEach((d,k) => d.classList.toggle('on', k===i));
+  $('#prev').disabled = i===0; $('#next').textContent = i===chs.length-1 ? 'Zum Start ›' : 'Weiter ›';
+  $('#prog').style.width = ((i+1)/chs.length*100)+'%';
+  const t = $$('.tab')[i]; t.scrollIntoView({inline:'center', block:'nearest', behavior: RM?'auto':'smooth'});
+  if (push && location.hash !== '#'+names[i]) history.replaceState(null,'','#'+names[i]);
+  window.scrollTo({top:0, behavior:'auto'});
+  fwRun();
+}
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]'); if (g) { show(+g.dataset.go); return; }
+  const o = e.target.closest('[data-open]'); if (o) { openSheet(o.dataset.open); return; }
+  if (e.target.closest('[data-close]')) closeSheet();
+});
+$('#prev').onclick = () => show(cur-1);
+$('#next').onclick = () => show(cur === chs.length-1 ? 0 : cur+1);
+addEventListener('keydown', e => {
+  if ($('#sheet').classList.contains('on')) { if (e.key==='Escape') closeSheet(); return; }
+  if (e.target.closest('input,textarea')) return;
+  if (e.key==='ArrowRight') show(cur+1); if (e.key==='ArrowLeft') show(cur-1);
+});
+let tx=0, ty=0;
+addEventListener('touchstart', e => { tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+addEventListener('touchend', e => {
+  if ($('#sheet').classList.contains('on')) return;
+  if (e.target.closest('.tabs,.chips,.ttabs,.radmap')) return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if (Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.6) show(cur + (dx<0?1:-1));
+}, {passive:true});
+addEventListener('hashchange', () => { const k = names.indexOf(location.hash.slice(1)); if (k>=0) show(k,false); });
+
+/* ---------- quick links ---------- */
+const Q = [['essen','Essen','fish','14 Restaurants + Frühstück'],['einkauf','Einkaufen','shop','Feiertags-Öffnungszeiten'],['silvester','Silvester','fireworks','Feuerwerk-Regeln'],['ausfluege','Ausflüge','dune','Düne, Grenen & Indoor'],['wetter','Wetter','weather','Wind, Licht, Regen'],['touren','Touren','harbor','5 Tagespläne']];
+const QP = {essen:'skagenhavn', einkauf:'skagen26', ausfluege:'raabjerg', wetter:'grenen2', touren:'kirke'};
+$('#quick').innerHTML = Q.map(([n,t,k,s],i) => `<button class="qk rev" style="--i:${i}" data-go="${names.indexOf(n)}">${D.ph[QP[n]] ? `<img src="${esc(D.ph[QP[n]].src)}" alt="" loading="lazy">` : ill(k)}<b>${t}</b><span>${s}</span></button>`).join('');
+
+/* ---------- cards ---------- */
+function card(x,i){
+  return `<button class="c rev ${x.status==='closed'?'closed':''}" style="--i:${i%12}" data-open="${esc(x.id)}" data-tags="${esc(x.tags.join('|'))}">
+  <div class="pic">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy">`:ill(x.img)}<span class="km">${x.km} km</span></div>
+  <div class="bd"><div class="tg">${x.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div><h3>${esc(x.name)}</h3>
+  <div class="meta">${esc(x.town)} · ca. ${x.min} Min. ${badge(x.status)}</div>
+  ${x.price?`<div class="meta">${esc(x.price)}</div>`:''}<p class="tip">${esc(x.tip)}</p><span class="more">Details, QR & Route →</span></div></button>`;
+}
+function fill(id, list){ $(id).innerHTML = list.map(card).join(''); }
+const essen = D.items.filter(x => x.kind==='essen' || x.kind==='fruehstueck');
+fill('#g-essen', essen);
+fill('#g-einkauf', D.items.filter(x => x.kind==='einkauf'));
+fill('#g-fw', D.items.filter(x => x.kind==='fw'));
+fill('#g-ausflug', D.items.filter(x => x.kind==='ausflug'));
+const FILT = {essen:['Alle','Fisch','Steak','Meerblick','Regional','Buffet','Frühstück','Günstig'], ausflug:['Alle','Gratis','Indoor','Kinder','Natur','Kultur','Strand','Schwimmen','Bowling']};
+$$('.chips').forEach(box => {
+  const k = box.dataset.for, grid = k==='essen' ? '#g-essen' : '#g-ausflug';
+  box.innerHTML = FILT[k].map((f,i) => `<button class="chip" aria-pressed="${i===0}" data-f="${f}">${f}</button>`).join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    box.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c===b));
+    const f = b.dataset.f; let n = 0;
+    $$(grid+' .c').forEach(c => {
+      const hit = f==='Alle' || c.dataset.tags.split('|').includes(f);
+      c.classList.toggle('hide', !hit);
+      if (hit && !RM){ c.style.animation='none'; c.offsetHeight; c.style.animation=`up .5s cubic-bezier(.2,.8,.2,1) ${n++*50}ms forwards`; }
+    });
+  });
+});
+
+/* ---------- sheet ---------- */
+let lastFocus = null;
+function openSheet(id){
+  const x = byId[id]; if (!x) return;
+  lastFocus = document.activeElement;
+  const rows = [['Adresse',esc(x.addr)],['Anfahrt',`ca. ${x.km} km · ca. ${x.min} Min. mit dem Auto ab Jerup`],['Zeiten',`${esc(x.hours)} ${badge(x.status)}`]];
+  if (x.price) rows.push(['Preise',esc(x.price)]);
+  if (x.rating && x.rating!=='—') rows.push(['Bewertung',esc(x.rating)]);
+  if (x.g12 && x.g12!=='—') rows.push(['12 Personen',esc(x.g12)]);
+  if (x.phone) rows.push(['Telefon',`<a href="tel:${esc(x.phone.replace(/\s/g,''))}">${esc(x.phone)}</a>`]);
+  if (x.web) rows.push(['Internet',`<a href="${esc(x.web)}" target="_blank" rel="noopener">${esc(x.webl)}</a>`]);
+  $('#sh').innerHTML = `<div class="pic">${x.photo?`<img src="${esc(x.photo)}" alt=""><span class="phc">${esc(x.cap)}</span>`:ill(x.img)}<button class="x" data-close aria-label="Schließen">×</button></div>
+   <div class="in"><div class="sht">${x.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div>
+   <h3 id="shT">${esc(x.name)}</h3><div class="meta" style="color:var(--mut)">${esc(x.town)}</div>
+   <div class="grid"><dl class="kv">${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
+   <div class="qrb">${x.qr}<small>Scannen für Google Maps</small></div></div>
+   <p class="tipbig">${esc(x.tip)}</p>
+   <div class="acts"><a class="p" href="${esc(x.maps)}" target="_blank" rel="noopener">Route in Google Maps</a>${x.phone?`<a href="tel:${esc(x.phone.replace(/\s/g,''))}">Anrufen</a>`:''}${x.web?`<a href="${esc(x.web)}" target="_blank" rel="noopener">Website</a>`:''}</div></div>`;
+  $('#sheet').classList.add('on'); document.body.style.overflow='hidden';
+  $('#sh .x').focus();
+}
+function closeSheet(){ $('#sheet').classList.remove('on'); document.body.style.overflow=''; if (lastFocus) lastFocus.focus(); }
+$$('.radmap .pt').forEach(p => { p.addEventListener('click', () => openSheet(p.dataset.id)); p.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); openSheet(p.dataset.id);} }); });
+
+/* ---------- shopping ---------- */
+$('#cal').innerHTML = D.hol.map(([d,e,s,t],i) => `<div class="day d-${s}" style="--i:${i}"><b>${esc(d)}</b><em>${esc(e)||'&nbsp;'}</em><span>${esc(t)}</span></div>`).join('');
+$('#shoprules').innerHTML = D.shoprules.map((r,i) => `<li class="rev" style="--i:${i}">${esc(r)}</li>`).join('');
+
+/* ---------- fireworks ---------- */
+$('#fwkeys').innerHTML = D.fwkey.map(([a,b,c],i) => `<div class="key rev" style="--i:${i}"><span>${esc(a)}</span><b>${esc(b)}</b><p>${esc(c)}</p></div>`).join('');
+$('#fwdist').innerHTML = D.fwdist.map(([a,b,c],i) => `<div class="drow rev" style="--i:${i+2}"><b>${esc(a)}</b><i>${esc(b)}</i><span>${esc(c)}</span></div>`).join('');
+$('#fwhol').innerHTML = D.fwhol.map(r => `<li>${esc(r)}</li>`).join('');
+$('#fwsafe').innerHTML = D.fwsafe.map((r,i) => `<li class="rev" style="--i:${i}">${esc(r)}</li>`).join('');
+
+/* ---------- weather ---------- */
+const wp = D.ph.storm || D.ph.grenen2; $('#wart').innerHTML = wp ? `<img src="${esc(wp.src)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0"><span class="phc">${esc(wp.cred)}</span>` : ill('weather');
+$('#wts').innerHTML = D.weather.map(([a,b,c],i) => `<div class="wt rev" style="--i:${i+1}"><b>${esc(a)}</b><span>${esc(b)}</span><em>${esc(c)}</em></div>`).join('');
+$('#wtext').innerHTML = D.wtext.map(p => `<p>${esc(p)}</p>`).join('');
+const WB = [['Mitteltemperatur',2.8,1.6,4,' °C'],['Niederschlag',70.9,65.3,80,' mm'],['Sonnenstunden',42.9,52.0,60,' h']];
+const de = n => String(n).replace('.',',');
+$('#wbars').innerHTML = WB.map(([l,d,j,m,u]) => `<div class="brow"><span>${l}</span><div class="bb"><div class="bar b1" data-w="${d/m*100}">Dez ${de(d)}${u}</div><div class="bar b2" data-w="${j/m*100}">Jan ${de(j)}${u}</div></div></div>`).join('');
+new MutationObserver(() => { const on = $('#c-wetter').classList.contains('on'); $$('#wbars .bar').forEach(b => b.style.width = on ? Math.max(b.dataset.w,30)+'%' : '0'); }).observe($('#c-wetter'), {attributes:true, attributeFilter:['class']});
+
+/* ---------- trips ---------- */
+$('#ttabs').innerHTML = D.trips.map((t,i) => `<button class="chip" aria-pressed="${i===0}" data-trip="${i}">${esc(t.title)}</button>`).join('');
+const TI = ['grenen','dune','pool','deer','fireworks'];
+function trip(i){
+  const t = D.trips[i];
+  $$('#ttabs .chip').forEach((c,k) => c.setAttribute('aria-pressed', k===i));
+  $('#trip').innerHTML = `<div class="trip"><div>${ill(TI[i])}</div><div><h3>${esc(t.title)}</h3><p class="when">${esc(t.when)}</p><ol class="tl">${t.stops.map((s,k) => `<li style="--i:${k}"><b>${esc(s.t)}</b><span class="dot"></span><div class="s">${s.id?`<button data-open="${esc(s.id)}"><strong>${esc(s.n)}</strong></button>`:`<strong>${esc(s.n)}</strong>`}<span>${esc(s.d)}</span></div></li>`).join('')}</ol>${t.route?`<div class="acts"><a class="p" href="${esc(t.route)}" target="_blank" rel="noopener">Ganze Tour in Google Maps öffnen</a></div><p class="lead" style="font-size:13px;margin:8px 0 0">Start und Ziel: Jerup. Die Reihenfolge entspricht dem Plan.</p>`:''}</div></div>`;
+}
+$('#ttabs').addEventListener('click', e => { const b = e.target.closest('[data-trip]'); if (b) trip(+b.dataset.trip); });
+trip(0);
+
+/* ---------- sources ---------- */
+$('#src').innerHTML = D.sources.map(([a,b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');
+
+$('#cred').innerHTML = D.creds.map(c => `<li><b>${esc(c.title)}</b><span>${esc(c.artist.slice(0,70))} · ${esc(c.lic)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">Commons-Seite</a></span></li>`).join('');
+
+/* ---------- countdown ---------- */
+const target = Date.UTC(2026, 11, 31, 23, 0, 0); // 1.1.2027 00:00 Uhr dänische Zeit
+function tick(){
+  let s = Math.max(0, Math.floor((target - Date.now())/1000));
+  if (s === 0){ $('#cd').innerHTML = '<div style="min-width:auto;padding:12px 18px"><b>Godt nytår!</b><span>Frohes neues Jahr 2027</span></div>'; return; }
+  const d = Math.floor(s/86400); s%=86400; const h=Math.floor(s/3600); s%=3600; const m=Math.floor(s/60); s%=60;
+  $('#cdd').textContent=d; $('#cdh').textContent=String(h).padStart(2,'0'); $('#cdm').textContent=String(m).padStart(2,'0'); $('#cds').textContent=String(s).padStart(2,'0');
+  setTimeout(tick, 1000);
+}
+tick();
+
+/* ---------- fireworks canvas ---------- */
+const CV = ['#f0b429','#ef8a76','#8fd3df','#ffffff','#f7d27a','#c9a7ff'];
+const fws = [$('#fw1'), $('#fw2')].map(cv => ({cv, ctx: cv.getContext('2d'), parts: [], rockets: [], stars: [], w:0, h:0}));
+function size(f){ const r = f.cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio||1); f.w=r.width; f.h=r.height; f.cv.width=r.width*dpr; f.cv.height=r.height*dpr; f.ctx.setTransform(dpr,0,0,dpr,0,0); f.stars = Array.from({length:70}, () => [Math.random()*f.w, Math.random()*f.h*0.7, Math.random()*1.3+.3, Math.random()*6]); }
+if (D.ph.cover){ $('#hbg').src = D.ph.cover.src; $('#hcred').textContent = D.ph.cover.cred; fws[0].clear = true; }
+const fwRO = new ResizeObserver(() => { fws.forEach(size); if (RM) fwStatic(); }); fws.forEach(f => fwRO.observe(f.cv));
+function launch(f){ const x = f.w*(.15+Math.random()*.7); f.rockets.push({x, y:f.h*.8, vx:(Math.random()-.5)*.8, vy:-(4.2+Math.random()*2.2)*(f.h/520), col: CV[Math.floor(Math.random()*CV.length)]}); }
+function burst(f,r){ const n = 60+Math.floor(Math.random()*40), sp = 1.6+Math.random()*2.2; for (let i=0;i<n;i++){ const a = i/n*Math.PI*2, v = sp*(.6+Math.random()*.5); f.parts.push({x:r.x,y:r.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:Math.random()<.2?'#fff':r.col}); } }
+let raf = 0, t0 = 0;
+function frame(t){
+  raf = requestAnimationFrame(frame);
+  const active = fws.filter(f => f.cv.closest('.ch').classList.contains('on'));
+  if (!active.length){ cancelAnimationFrame(raf); raf = 0; return; }
+  for (const f of active){
+    const c = f.ctx; if (f.clear){ c.globalCompositeOperation='destination-out'; c.fillStyle='rgba(0,0,0,.3)'; c.fillRect(0,0,f.w,f.h); } else { c.globalCompositeOperation='source-over'; c.fillStyle='rgba(15,40,54,.28)'; c.fillRect(0,0,f.w,f.h); }
+    if (!f.clear) for (const s of f.stars){ c.fillStyle=`rgba(255,255,255,${.35+.35*Math.sin(t/700+s[3])})`; c.fillRect(s[0],s[1],s[2],s[2]); }
+    if (Math.random() < .035 && f.rockets.length < 4) launch(f);
+    c.globalCompositeOperation='lighter';
+    f.rockets = f.rockets.filter(r => { r.x+=r.vx; r.y+=r.vy; r.vy+=.045; c.fillStyle=r.col; c.beginPath(); c.arc(r.x,r.y,2,0,7); c.fill(); if (r.vy > -.6){ burst(f,r); return false; } return true; });
+    f.parts = f.parts.filter(p => { p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+.03; p.life-=.012; c.globalAlpha=Math.max(0,p.life); c.fillStyle=p.col; c.beginPath(); c.arc(p.x,p.y,1.8,0,7); c.fill(); return p.life>0; });
+    c.globalAlpha=1;
+  }
+}
+function fwStatic(){ fws.forEach(f => { if (!f.w) return; const c=f.ctx; if (f.clear) c.clearRect(0,0,f.w,f.h); else { c.fillStyle='#0f2836'; c.fillRect(0,0,f.w,f.h); } for (const s of f.stars){ c.fillStyle='rgba(255,255,255,.5)'; c.fillRect(s[0],s[1],s[2],s[2]); } for (let i=0;i<4;i++){ const r={x:f.w*(.45+i*.15), y:f.h*(.2+(i%2)*.18), col:CV[i]}; burst(f,r); for (const p of f.parts){ for (let k=8;k<=34;k+=6){ c.fillStyle=p.col; c.globalAlpha=1-k/40; c.fillRect(r.x+p.vx*k,r.y+p.vy*k,2,2);} } c.globalAlpha=1; f.parts=[]; } }); }
+function fwRun(){
+  if (RM){ fwStatic(); return; }
+  if (!raf) raf = requestAnimationFrame(frame);
+}
+
+/* ---------- start ---------- */
+const k0 = names.indexOf(location.hash.slice(1));
+show(k0 >= 0 ? k0 : 0, false);
+}
+</script>
+</body>
+</html>
