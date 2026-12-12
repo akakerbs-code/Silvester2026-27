@@ -17,7 +17,7 @@ SHOP_RULES = [
  "Laut dänischem Ladenschlussgesetz (Lukkeloven) sind Geschäfte an Heiligabend, an beiden Weihnachtstagen und an Neujahr geschlossen; an Silvester ist ab 15:00 Uhr Schluss.",
  "Ausnahmen: kleinere Lebensmittelgeschäfte unter einer Umsatzgrenze, Tankstellen (Kraftstoff), Blumenläden und Apotheken dürfen teils öffnen – welche Läden das vor Ort sind, ist unbestätigt.",
  "*Neu ab 1.1.2027: Läden in den Ortszentren von Städten unter 16.850 Einwohnern dürfen auch an diesen Tagen öffnen. Ob Skagen, Sæby oder Ålbæk auf der amtlichen Liste stehen, ist unbestätigt – also nicht darauf verlassen.",
- "Tipp für 12 Personen: Großeinkauf am 27.12. oder 28.12. bei føtex Frederikshavn; Getränke und Silvester-Menü bis spätestens 30.12. besorgen.",
+ "Tipp für Gruppen: Großeinkauf am 27.12. oder 28.12. bei føtex Frederikshavn; Getränke und Silvester-Menü bis spätestens 30.12. besorgen.",
 ]
 
 FW_KEY = [

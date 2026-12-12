@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jerup Silvester 2026/27</name><description>Alle Orte aus dem Urlaubsführer (Stand 12.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description><Style id="s0"><IconStyle><color>ff2f43b8</color></IconStyle></Style><Style id="s1"><IconStyle><color>ff2f8ad7</color></IconStyle></Style><Style id="s2"><IconStyle><color>ff7a6f2f</color></IconStyle></Style><Style id="s3"><IconStyle><color>ff4f7f3f</color></IconStyle></Style><Style id="s4"><IconStyle><color>ffc25c8a</color></IconStyle></Style><Folder><name>Ferienhaus</name><Placemark><name>Jerup (Ferienhaus-Gegend)</name><Point><coordinates>10.4185,57.5215,0</coordinates></Point></Placemark></Folder><Folder><name>Restaurants</name><Placemark><name>Skagen Fiskerestaurant</name><styleUrl>#s0</styleUrl><description>Fiskehuskaj 13, 9990 Skagen
+<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jerup Silvester 2026/27</name><description>Alle Orte aus dem Urlaubsführer (Stand 12.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description><Style id="s0"><IconStyle><color>ff2f43b8</color></IconStyle></Style><Style id="s1"><IconStyle><color>ff2f8ad7</color></IconStyle></Style><Style id="s2"><IconStyle><color>ff7a6f2f</color></IconStyle></Style><Style id="s3"><IconStyle><color>ff4f7f3f</color></IconStyle></Style><Style id="s4"><IconStyle><color>ffc25c8a</color></IconStyle></Style><Folder><name>Start</name><Placemark><name>Jerup</name><Point><coordinates>10.4185,57.5215,0</coordinates></Point></Placemark></Folder><Folder><name>Restaurants</name><Placemark><name>Skagen Fiskerestaurant</name><styleUrl>#s0</styleUrl><description>Fiskehuskaj 13, 9990 Skagen
 ca. 28 km / 30 Min. ab Jerup
 Zeiten: Über die Feiertage laut Enjoy Nordjylland geöffnet am 21.–23. und 27.–30.12. An 24.–26.12., 31.12. und 1.1. nicht gelistet – vermutlich geschlossen.
 Preise: Hauptgericht 150–250 DKK (ca. 20–34 €)
@@ -8,7 +8,7 @@ ca. 29 km / 30 Min. ab Jerup
 Zeiten: Laut Hotel ganzjährig täglich 12–21 Uhr (Fr/Sa bis 22 Uhr). Feiertage selbst unbestätigt.
 Preise: Hauptgericht über 250 DKK (über 34 €)
 https://ruths-hotel.dk/en/restaurant/ruths-brasserie
-Französische Brasserie im Strandhotel von Gl. Skagen an der Nordsee. Elegant, aber locker – ideal für das ‚große‘ Familienessen, Plateau de Fruits de Mer.</description><Point><coordinates>10.55290,57.73490,0</coordinates></Point></Placemark><Placemark><name>Restaurant Holger (Color Hotel Skagen)</name><styleUrl>#s0</styleUrl><description>Gl. Landevej 39, 9990 Skagen
+Französische Brasserie im Strandhotel von Gl. Skagen an der Nordsee. Elegant, aber locker – ideal für das ‚große‘ Festessen, Plateau de Fruits de Mer.</description><Point><coordinates>10.55290,57.73490,0</coordinates></Point></Placemark><Placemark><name>Restaurant Holger (Color Hotel Skagen)</name><styleUrl>#s0</styleUrl><description>Gl. Landevej 39, 9990 Skagen
 ca. 26 km / 30 Min. ab Jerup
 Zeiten: Laut VisitDenmark an 360 Tagen im Jahr geöffnet. Konkrete Feiertagszeiten unbestätigt.
 Preise: Preise unbestätigt (gehobenes Niveau)
@@ -96,7 +96,7 @@ Kleiner Feinkostladen neben dem Strandby Badehotel – regionale Leckereien für
 ca. 9 km / 10 Min. ab Jerup
 Zeiten: Regulär täglich 07–21 Uhr (eTilbudsavis). Feiertage: siehe Ladenschluss-Regeln unten.
 https://www.spar.dk
-Nächster Supermarkt (~10 Min.). Für den Alltag ideal, für 12 Personen aber eher Nachkauf als Großeinkauf.</description><Point><coordinates>10.41330,57.59270,0</coordinates></Point></Placemark><Placemark><name>Brugsen Strandby</name><styleUrl>#s2</styleUrl><description>Havnevej 29, 9970 Strandby
+Nächster Supermarkt (~10 Min.). Für den Alltag ideal, für große Gruppen aber eher Nachkauf als Großeinkauf.</description><Point><coordinates>10.41330,57.59270,0</coordinates></Point></Placemark><Placemark><name>Brugsen Strandby</name><styleUrl>#s2</styleUrl><description>Havnevej 29, 9970 Strandby
 ca. 7 km / 10 Min. ab Jerup
 Zeiten: Öffnungszeiten unbestätigt.
 https://brugsen.coop.dk
@@ -117,7 +117,7 @@ Zentral gelegener Discounter in Skagen.</description><Point><coordinates>10.5899
 ca. 28 km / 30 Min. ab Jerup
 Zeiten: Öffnungszeiten im Winter unbestätigt.
 https://visitdenmark.com/denmark/plan-your-trip/havnens-fiskehus-skagen-gdk1126227
-Fischrestaurant mit angeschlossenem Fischladen – frischer Fisch und Krabben fürs Silvesteressen im Ferienhaus.</description><Point><coordinates>10.59330,57.71980,0</coordinates></Point></Placemark></Folder><Folder><name>Ausflüge &amp; Aktivitäten</name><Placemark><name>Råbjerg Mile – Wanderdüne</name><styleUrl>#s3</styleUrl><description>Råbjerg Mile Vej, 9990 Skagen
+Fischrestaurant mit angeschlossenem Fischladen – frischer Fisch und Krabben fürs Silvesteressen in der Unterkunft.</description><Point><coordinates>10.59330,57.71980,0</coordinates></Point></Placemark></Folder><Folder><name>Ausflüge &amp; Aktivitäten</name><Placemark><name>Råbjerg Mile – Wanderdüne</name><styleUrl>#s3</styleUrl><description>Råbjerg Mile Vej, 9990 Skagen
 ca. 17 km / 20 Min. ab Jerup
 Zeiten: Frei zugänglich, rund um die Uhr. Parkplatz am Ende einer langen, schmalen Straße.
 Preise: Kostenlos
@@ -141,7 +141,7 @@ Im Winter ohne Palmen, aber ein schöner flacher Strand mit Blick auf die Hirsho
 ca. 2 km / 5 Min. ab Jerup
 Zeiten: Immer zugänglich.
 Preise: Kostenlos
-Kattegat-Strand mit Dünen direkt vor dem Ferienhaus – perfekt für den Neujahrs-Spaziergang. Am Wasser entlang lässt es sich kilometerweit Richtung Ålbæk oder Strandby laufen.</description><Point><coordinates>10.44200,57.52600,0</coordinates></Point></Placemark><Placemark><name>Skagens Museum</name><styleUrl>#s3</styleUrl><description>Brøndumsvej 4, 9990 Skagen
+Kattegat-Strand mit Dünen direkt am Ort – perfekt für den Neujahrs-Spaziergang. Am Wasser entlang lässt es sich kilometerweit Richtung Ålbæk oder Strandby laufen.</description><Point><coordinates>10.44200,57.52600,0</coordinates></Point></Placemark><Placemark><name>Skagens Museum</name><styleUrl>#s3</styleUrl><description>Brøndumsvej 4, 9990 Skagen
 ca. 29 km / 30 Min. ab Jerup
 Zeiten: 23.–26.12. geschlossen · 27.–30.12. 10–16 Uhr · 31.12. geschlossen · 1.1. unbestätigt.
 Preise: Erw. 140 DKK (≈19 €), 18–27 J. 90 DKK, unter 18 frei (lt. Drittquelle)

@@ -29,7 +29,7 @@ def kml():
            '<description>Alle Orte aus dem Urlaubsführer (Stand 12.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description>']
     for n, (name, L, col) in enumerate(cats):
         out.append(f'<Style id="s{n}"><IconStyle><color>{col}</color></IconStyle></Style>')
-    out.append(f'<Folder><name>Ferienhaus</name><Placemark><name>Jerup (Ferienhaus-Gegend)</name><Point><coordinates>{J[1]},{J[0]},0</coordinates></Point></Placemark></Folder>')
+    out.append(f'<Folder><name>Start</name><Placemark><name>Jerup</name><Point><coordinates>{J[1]},{J[0]},0</coordinates></Point></Placemark></Folder>')
     for n, (name, L, col) in enumerate(cats):
         out.append(f"<Folder><name>{e(name)}</name>")
         for x in L:

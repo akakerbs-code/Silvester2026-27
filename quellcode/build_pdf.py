@@ -26,7 +26,7 @@ def card(x, show_price=True):
     if x.get("rating") and x["rating"] != "—":
         rows.append(f'<div class="row"><b>Bewertung</b><span>{esc(x["rating"])}</span></div>')
     if x.get("g12") and x["g12"] != "—":
-        rows.append(f'<div class="row"><b>12 Pers.</b><span>{esc(x["g12"])}</span></div>')
+        rows.append(f'<div class="row"><b>Gruppen</b><span>{esc(x["g12"])}</span></div>')
     contact = []
     if x.get("phone"):
         contact.append(f'<a href="tel:{x["phone"].replace(" ","")}">{esc(x["phone"])}</a>')
@@ -56,15 +56,15 @@ def grid(items, per=4, filler=""):
         yield '<div class="grid">' + "".join(card(x) for x in part) + extra + '</div>'
 
 pages = []
-FILL_REST = """<h3>Essen gehen mit 12 Personen</h3><div class="bx2"><ul>
+FILL_REST = """<h3>Essen gehen als große Gruppe</h3><div class="bx2"><ul>
 <li><b>Früh reservieren:</b> zwischen den Jahren sind viele Lokale voll oder nur an einzelnen Tagen offen.</li>
 <li><b>Gruppenmenü anfragen:</b> ein festes Menü oder Buffet spart Zeit und Geld.</li>
 <li><b>Kinder:</b> Empire, Bone’s und Frida haben kindgerechte Karten bzw. Buffets.</li></ul><ul>
 <li><b>Bezahlen:</b> Karte wird fast überall akzeptiert; Bedienung ist in Dänemark im Preis enthalten – Trinkgeld ist freiwillig.</li>
 <li><b>Mittag statt Abend:</b> ‚Frokost‘ (Mittagessen) ist oft günstiger – und es ist ab 15:40 Uhr dunkel.</li>
-<li><b>Silvesterabend:</b> die meisten Restaurants sind am 31.12. zu oder ausgebucht – das große Essen am besten im Ferienhaus planen.</li></ul></div>"""
-FILL_BREAK = """<h3>Frühstück im Ferienhaus</h3><ul>
-<li><b>Rundstykker & Wienerbrød</b> am Vortag beim Bäcker vorbestellen – für 12 Personen etwa 25–30 Brötchen.</li>
+<li><b>Silvesterabend:</b> die meisten Restaurants sind am 31.12. zu oder ausgebucht – das große Essen am besten in der Unterkunft planen.</li></ul></div>"""
+FILL_BREAK = """<h3>Frühstück in der Unterkunft</h3><ul>
+<li><b>Rundstykker & Wienerbrød</b> am Vortag beim Bäcker vorbestellen – pro Person etwa 2–3 Brötchen.</li>
 <li>Supermärkte mit Bäckerei-Theke (z. B. føtex) öffnen früh; SPAR Ålbæk regulär ab 7 Uhr.</li>
 <li>An 25./26.12. und am 1.1. sind die meisten Läden geschlossen – Brot einfrieren!</li>
 <li>Dänische Klassiker: Rugbrød, Spegepølse, Leverpostej, Hindbærsnitte.</li></ul>"""
@@ -81,7 +81,7 @@ _ck = PH.first("cover", "grenen")
 _bursts = art.fireworks().replace('<rect width="400" height="240" fill="#10283a"/>', '')
 COVERART = (f'<div class="cvph"><img src="file://{PH.IMG}/{_ck}.jpg" alt=""><div class="cvov"></div><div class="cvfw">{_bursts}</div><span class="cvcap">{esc(PH.credit_short(_ck))}</span></div>') if _ck else art.fireworks()
 pages.append(f'''<section class="page cover"><div class="cvart">{COVERART}</div>
-<div class="cvtext"><p class="kick">Familienurlaub · 12 Personen · Ferienhaus in Strandnähe</p>
+<div class="cvtext"><p class="kick">Nordjütland · Dänemark · Umkreis 30 km</p>
 <h1>Jerup<br><span>Silvester 2026/27</span></h1>
 <p class="lead">Urlaubsführer für Nordjütland – Restaurants, Einkaufen, Feuerwerk, Ausflüge und Wetter im Umkreis von 30 km.</p>
 <ol class="toc"><li><b>Auf einen Blick</b><span>2</span></li><li><b>Restaurants & Frühstück</b><span>3</span></li><li><b>Einkaufen & Feiertage</b><span>8</span></li><li><b>Silvester & Feuerwerk</b><span>10</span></li><li><b>Sehenswertes & Aktivitäten</b><span>12</span></li><li><b>Wetter & Tagesausflüge</b><span>16</span></li><li><b>Quellen & Bildnachweise</b><span>18</span></li></ol>
@@ -93,7 +93,7 @@ for L, col in ((data.RESTAURANTS + data.BREAKFAST, "#b8432f"), (data.SHOPS, "#2f
     for x in L:
         pts.append(dict(id=x["id"], lat=x["lat"], lon=x["lon"], col=col, name=x["name"]))
 hol = "".join(f'<li class="h-{s}"><b>{d}</b><span>{e or "&nbsp;"}</span><em>{t}</em></li>' for d, e, s, t in T.HOLIDAYS)
-pages.append(page(f'''<div class="ov"><div class="ovmap">{mapsvg(pts)}<p class="legend"><span style="--c:#b8432f">Essen</span><span style="--c:#2f6f7a">Einkaufen</span><span style="--c:#3f7f4f">Ausflüge</span><span style="--c:#f0b429">Ferienhaus Jerup</span></p><p class="fine">Kartenskizze nicht maßstabsgetreu für die Küstenlinie; Kreise zeigen Luftlinie ab Jerup.</p></div>
+pages.append(page(f'''<div class="ov"><div class="ovmap">{mapsvg(pts)}<p class="legend"><span style="--c:#b8432f">Essen</span><span style="--c:#2f6f7a">Einkaufen</span><span style="--c:#3f7f4f">Ausflüge</span><span style="--c:#f0b429">Jerup</span></p><p class="fine">Kartenskizze nicht maßstabsgetreu für die Küstenlinie; Kreise zeigen Luftlinie ab Jerup.</p></div>
 <div class="ovside"><h4>Die Tage rund um Silvester</h4><ul class="hol">{hol}</ul>
 <h4>So liest du diesen Führer</h4><p class="lg"><span class="st st-ok">bestätigt</span> Zeit stammt aus aktueller Quelle<br><span class="st st-uc">Zeiten unbestätigt</span> bitte vorher anrufen<br><span class="st st-cl">saisonal geschlossen</span> im Winter zu</p>
 <p class="small">Entfernungen und Fahrzeiten sind berechnete Näherungswerte ab Jerup. Jeder QR-Code öffnet den Ort in Google Maps – im PDF auf dem Handy auch einfach antippen.</p>
@@ -104,11 +104,11 @@ pages.append(page(f'''<div class="ov"><div class="ovmap">{mapsvg(pts)}<p class="
 # --- Restaurants
 order = ["skagenfisk", "ruths", "mimis", "aalbaek", "pennas", "fiskebaren", "pakhuset", "nerd", "empire", "bones", "frida", "mollehuset", "saeson", "holger"]
 rs = [next(r for r in data.RESTAURANTS if r["id"] == i) for i in order]
-intro = '''<p class="intro">Viele Lokale haben über die Feiertage verkürzt oder geschlossen. Für 12 Personen gilt immer: <b>einige Tage vorher reservieren</b> und nach Feiertagszeiten fragen. Buffets (Empire, Frida, Mimis) sind mit gemischten Altersgruppen am entspanntesten.</p>'''
+intro = '''<p class="intro">Viele Lokale haben über die Feiertage verkürzt oder geschlossen. Für Gruppen gilt immer: <b>einige Tage vorher reservieren</b> und nach Feiertagszeiten fragen. Buffets (Empire, Frida, Mimis) sind mit gemischten Altersgruppen am entspanntesten.</p>'''
 chunks = list(grid(rs, filler=FILL_REST))
 for i, ch in enumerate(chunks):
     pages.append(page((intro if i == 0 else "") + ch, "", "Restaurants & Gastronomie" + (" (Forts.)" if i else ""), nxt(), "Fisch · Steak · Regional · Meerblick"))
-pages.append(page('<p class="intro">Frühstück und Brunch bieten in der Gegend vor allem Bäckereien. Eine richtige Brunch-Karte haben wir für die Feiertage nicht bestätigt gefunden – Tipp: Brötchen am Vortag vorbestellen und im Ferienhaus brunchen.</p>' + "".join(grid(data.BREAKFAST, filler=FILL_BREAK)), "", "Frühstück & Brunch", nxt(), "Bäckereien · Cafés"))
+pages.append(page('<p class="intro">Frühstück und Brunch bieten in der Gegend vor allem Bäckereien. Eine richtige Brunch-Karte haben wir für die Feiertage nicht bestätigt gefunden – Tipp: Brötchen am Vortag vorbestellen und in der Unterkunft brunchen.</p>' + "".join(grid(data.BREAKFAST, filler=FILL_BREAK)), "", "Frühstück & Brunch", nxt(), "Bäckereien · Cafés"))
 
 # --- Shopping
 rules = "".join(f"<li>{esc(r)}</li>" for r in T.SHOP_RULES)
@@ -141,7 +141,7 @@ for i, ch in enumerate(grid(ss, filler=FILL_SIGHTS)):
 _wk = PH.first("storm", "grenen2")
 WART = (f'<div class="pic ph" style="height:100%"><img src="file://{PH.IMG}/{_wk}.jpg" alt=""><span class="cap">{"Herbststurm in Skagen" if _wk=="storm" else "Graues Winterwetter am Kattegat"} · {esc(PH.credit_short(_wk))}</span></div>') if _wk else art.weather()
 WCHART = """<h4>Klimanormalwerte Dänemark (DMI 1991–2020)</h4><div class="wch">""" + "".join(f'<div class="wcr"><span>{l}</span><div class="bars"><div class="bar b1" style="width:{d/m*100:.0f}%"><em>Dez {str(d).replace(".",",")}{u}</em></div><div class="bar b2" style="width:{j/m*100:.0f}%"><em>Jan {str(j).replace(".",",")}{u}</em></div></div></div>' for l,d,j,m,u in [("Mitteltemperatur",2.8,1.6,4," °C"),("Niederschlag",70.9,65.3,80," mm"),("Sonnenstunden",42.9,52.0,60," h")]) + "</div>"
-WDEC = """<h4>Welcher Tag für welches Ziel?</h4><div class="wdec"><div><b>Klar & kalt</b><span>Grenen, Råbjerg Mile, Kirche zum Sonnenuntergang</span></div><div><b>Grau & trocken</b><span>Strandspaziergang, Hirschgehege, Skagen-Hafen</span></div><div><b>Regen</b><span>Schwimmbad, Skagens Museum, Kino</span></div><div><b>Sturm</b><span>Bowling, Kino, Brettspiele im Ferienhaus – keine Dünen!</span></div></div>"""
+WDEC = """<h4>Welcher Tag für welches Ziel?</h4><div class="wdec"><div><b>Klar & kalt</b><span>Grenen, Råbjerg Mile, Kirche zum Sonnenuntergang</span></div><div><b>Grau & trocken</b><span>Strandspaziergang, Hirschgehege, Skagen-Hafen</span></div><div><b>Regen</b><span>Schwimmbad, Skagens Museum, Kino</span></div><div><b>Sturm</b><span>Bowling, Kino, Brettspiele in der Unterkunft – keine Dünen!</span></div></div>"""
 wt = "".join(f'<div class="wt"><b>{a}</b><span>{b}</span><em>{c}</em></div>' for a, b, c in T.WEATHER)
 wtx = "".join(f"<p>{esc(p)}</p>" for p in T.WEATHER_TEXT)
 day = '<div class="daybar"><div class="dark" style="width:37.5%"></div><div class="light" style="width:27.8%"><span>09:01 – 15:40</span></div><div class="dark" style="width:34.7%"></div></div><div class="dayax"><span>0 Uhr</span><span>6</span><span>12</span><span>18</span><span>24</span></div>'
