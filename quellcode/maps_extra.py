@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import urllib.parse, html
 import data
+import norway as NO
 from common import maps_url, web_url
 
 ALL = {x["id"]: x for x in data.RESTAURANTS + data.BREAKFAST + data.SHOPS + data.SIGHTS + data.FIREWORKS_SHOPS}
@@ -23,10 +24,12 @@ def trip_ids(t, stopmap):
 def kml():
     cats = [("Restaurants", data.RESTAURANTS, "ff2f43b8"), ("Frühstück & Bäckereien", data.BREAKFAST, "ff2f8ad7"),
             ("Einkaufen", data.SHOPS, "ff7a6f2f"), ("Ausflüge & Aktivitäten", data.SIGHTS, "ff4f7f3f"),
-            ("Feuerwerk-Verkauf", [dict(x, hours=x["note"], price="", tip="") for x in data.FIREWORKS_SHOPS], "ffc25c8a")]
+            ("Feuerwerk-Verkauf", [dict(x, hours=x["note"], price="", tip="") for x in data.FIREWORKS_SHOPS], "ffc25c8a"),
+            ("Norwegen-Ausflug & Fähren", [dict(f, name=f'{f["op"]} {f["route"]} (Terminal Hirtshals)', addr=f["terminal"], hours=f["valid"], price=f["price"], tip="", phone="")
+                                          for f in NO.FERRIES[:2]] + NO.ITEMS, "ff2e2eb0")]
     e = lambda s: html.escape(s or "", quote=False)
     out = ['<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jerup Silvester 2026/27</name>',
-           '<description>Alle Orte aus dem Urlaubsführer (Stand 12.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description>']
+           '<description>Alle Orte aus dem Urlaubsführer (Stand 19.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description>']
     for n, (name, L, col) in enumerate(cats):
         out.append(f'<Style id="s{n}"><IconStyle><color>{col}</color></IconStyle></Style>')
     out.append(f'<Folder><name>Start</name><Placemark><name>Jerup</name><Point><coordinates>{J[1]},{J[0]},0</coordinates></Point></Placemark></Folder>')
@@ -34,7 +37,8 @@ def kml():
         out.append(f"<Folder><name>{e(name)}</name>")
         for x in L:
             km, mins = data.dist(x["lat"], x["lon"])
-            d = [x["addr"], f"ca. {km} km / {mins} Min. ab Jerup", "Zeiten: " + x.get("hours", "")]
+            far = f"ca. {km} km / {mins} Min. ab Jerup" if x["lat"] < 58 else "Norwegen – Anreise mit der Fähre ab Hirtshals"
+            d = [x["addr"], far, "Zeiten: " + x.get("hours", "")]
             if x.get("price"): d.append("Preise: " + x["price"])
             if x.get("phone"): d.append("Tel.: " + x["phone"])
             if x.get("web"): d.append(web_url(x["web"]))

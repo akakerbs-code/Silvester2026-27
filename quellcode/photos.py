@@ -48,6 +48,11 @@ MAP = {
  "dyrehave": (("pikker",), "Blick vom Pikkerbakken im Bangsbo-Gebiet"),
  "kystbangsbo": (("bangsbomus",), "Ausstellung im Bangsbo Museum"),
  "odde": (("odde",), "Skagen Odde Naturcenter"),
+ "cl-krs": (("nor_superspeed",), "Color Line SuperSpeed 1 im Hafen von Hirtshals"),
+ "cl-lar": (("nor_superspeed",), "Color Line SuperSpeed im Hafen von Hirtshals"),
+ "kunstsilo": (("nor_kunstsilo",), "Kunstsilo in Kristiansand (Sommeraufnahme)"),
+ "posebyen": (("nor_posebyen",), "Holzhäuser in Posebyen, Kristiansand (Sommeraufnahme)"),
+ "christiansholm": (("nor_christiansholm",), "Christiansholm festning (Sommeraufnahme)"),
 }
 
 def photo(id_):

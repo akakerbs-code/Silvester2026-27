@@ -1,6 +1,6 @@
 # Silvester 2026/27 in Jerup 🎆
 
-Urlaubsführer für Silvester in Jerup (Nordjütland, Dänemark): Restaurants, Einkaufen und Feiertags-Öffnungszeiten, Feuerwerksregeln, Ausflüge, Wetter und Tagestouren im Umkreis von 30 km.
+Urlaubsführer für Silvester in Jerup (Nordjütland, Dänemark): Restaurants, Einkaufen und Feiertags-Öffnungszeiten, Feuerwerksregeln, Ausflüge, Wetter und Tagestouren im Umkreis von 30 km – dazu ein Kapitel zum Fährausflug nach Norwegen (Hirtshals → Kristiansand/Larvik).
 
 **Webseite:** https://akakerbs-code.github.io/Silvester2026-27/
 
@@ -12,7 +12,7 @@ Urlaubsführer für Silvester in Jerup (Nordjütland, Dänemark): Restaurants, E
 
 ## Hinweise
 
-- Stand der Recherche: Dezember 2026. Öffnungszeiten, die mit „Zeiten unbestätigt“ markiert sind, bitte vorher telefonisch prüfen.
+- Stand der Recherche: 12.12.2026, Norwegen-Kapitel 19.12.2026. Öffnungszeiten, die mit „Zeiten unbestätigt“ markiert sind, bitte vorher telefonisch prüfen.
 - Entfernungen und Fahrzeiten sind berechnete Näherungswerte ab Jerup.
 - Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen. Die Bildnachweise stehen auf der Webseite und im PDF.
 

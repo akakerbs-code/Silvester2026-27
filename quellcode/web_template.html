@@ -268,13 +268,63 @@ h3.sec{font-size:26px;margin:28px 0 12px}
 </section>
 
 <style>
+.nhero{position:relative;border-radius:26px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;color:#fff;margin-bottom:22px;background:linear-gradient(160deg,#1d4e5a,#0f2836)}
+.nhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+.nhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,30,.35),rgba(8,22,30,.15) 30%,rgba(8,22,30,.9))}
+.nhero .kick{text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.nhero .txt{position:relative;z-index:1;padding:26px;max-width:720px}
+.nhero h2{font-size:clamp(34px,6vw,58px);color:#fff}
+.nhero p{margin:8px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.nhero .cr{position:absolute;right:12px;top:10px;z-index:1;font-size:11px;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.nwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.nwrap{grid-template-columns:minmax(0,1fr)}}
+.normap{width:100%;height:auto;display:block;border-radius:20px;border:1px solid var(--line)}
+.nfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nfacts div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.nfacts b{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:26px;line-height:1.1;color:var(--sea)}
+.nfacts span{font-size:13px;color:var(--mut)}
+.fer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;transition:transform .25s,box-shadow .25s}
+.fc:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.fc .hd{padding:14px 18px;color:#fff;background:var(--c)}
+.fc .hd small{display:block;opacity:.9;font-size:12px;font-weight:600}
+.fc .hd strong{display:block;font-family:'Familjen Grotesk',Inter,system-ui,sans-serif;font-size:22px;line-height:1.15}
+.fc .bd{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tt div{background:var(--fog);border-radius:12px;padding:8px 10px}
+.tt em{font-style:normal;font-size:12px;color:var(--mut);font-weight:600;display:block}
+.tt b{font-variant-numeric:tabular-nums;display:block;font-size:15px;white-space:nowrap}
+.fc p{margin:0;font-size:14px;color:var(--mut)}
+.fc .more{margin-top:auto;font-size:14px;font-weight:700;color:var(--sea)}
+.gone{background:color-mix(in srgb,var(--red) 9%,var(--card));border:1px solid color-mix(in srgb,var(--red) 35%,var(--line));border-radius:18px;padding:14px 18px;margin-top:16px}
+.gone h3{font-size:19px;color:var(--red);margin-bottom:6px}
+.gone ul{margin:0;padding-left:20px}.gone li{margin-bottom:4px}
+.nplan .note{background:var(--fog);border-left:5px solid var(--yel);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.ntag{display:inline-block;background:var(--yel);color:#17323a;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.trip img.ill{object-fit:cover}
+</style>
+<section class="ch" id="c-norwegen" data-t="Norwegen">
+ <div class="nhero" id="nhero"><div class="txt"><p class="kick" style="color:var(--yel)">Mit der Fähre über das Skagerrak</p><h2>Ausflug nach Norwegen</h2><p>Von Hirtshals, rund 40 Minuten von Jerup, fahren Fähren nach Kristiansand und Larvik. Für einen Tag ist es im Winter knapp, mit einer Übernachtung wird es entspannt.</p></div></div>
+ <div class="nwrap"><div class="rev"><!--__NORMAP__--></div><div><div class="nfacts" id="nfacts"></div>
+ <p class="tipbig rev" style="--i:4">Kurz gesagt: Ein echter Tagesausflug klappt bis zum 29.12. mit Fjord Line hin (09:30) und Color Line zurück (16:30). Dann bleiben rund 2 Stunden in Kristiansand. Schöner ist eine Nacht in Kristiansand.</p></div></div>
+ <h3 class="sec">Fährverbindungen ab Nordjütland</h3><p class="lead">Tippe auf eine Fähre für QR-Code und Route zum Terminal. Zwischen den Jahren gelten oft Sonderfahrpläne – vor der Buchung prüfen.</p>
+ <div class="fer" id="fer"></div>
+ <div class="gone"><h3>Gibt es nicht (mehr)</h3><ul id="gone"></ul></div>
+ <h3 class="sec">So klappt der Ausflug</h3>
+ <div class="ttabs" id="ntabs"></div><div id="nplan"></div>
+ <h3 class="sec">Was ihr in Norwegen machen könnt</h3><p class="lead">Kristiansand ist das beste Ziel: Fährterminals, Fischkai, Altstadt und Kunstmuseum liegen nah beieinander. Für die Wartezeit in Hirtshals gibt es das Oceanarium.</p>
+ <div class="cards" id="g-nor"></div>
+ <h3 class="sec">Gut zu wissen</h3><div class="boxes" id="ntips" style="margin-top:0"></div>
+</section>
+
+<style>
 .src{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:0}
 .src li{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 @media(max-width:600px){.src li{grid-template-columns:minmax(0,1fr);gap:2px}}
 .src b{font-weight:600}
 </style>
 <section class="ch" id="c-infos" data-t="Infos">
- <p class="kick">Stand 12.12.2026</p><h2>Quellen & Hinweise</h2>
+ <p class="kick">Stand 19.12.2026</p><h2>Quellen & Hinweise</h2>
  <div class="box" style="margin-bottom:22px"><h3>So liest du den Führer</h3><p><span class="st st-ok">bestätigt</span> Zeit aus aktueller Quelle · <span class="st st-uc">Zeiten unbestätigt</span> bitte vorher anrufen · <span class="st st-cl">saisonal geschlossen</span> im Winter zu</p><p style="margin-bottom:0">Entfernungen und Fahrzeiten sind berechnete Näherungswerte ab Jerup. Bewertungen stammen aus Drittportalen. Fotos: Wikimedia Commons (siehe Bildnachweise); wo kein passendes Foto existiert, eine eigene Illustration. Maßgeblich für Feuerwerk sind borger.dk und die Frederikshavn Kommune.</p></div>
  <ul class="src" id="src"></ul><h3 class="sec">Bildnachweise</h3><p class="lead">Fotos von Wikimedia Commons unter freien Lizenzen, verkleinert und zugeschnitten. Einige zeigen Sommeraufnahmen oder die Umgebung eines Ortes.</p><ul class="src" id="cred"></ul>
 </section>
@@ -360,23 +410,23 @@ let tx=0, ty=0;
 addEventListener('touchstart', e => { tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
 addEventListener('touchend', e => {
   if ($('#sheet').classList.contains('on')) return;
-  if (e.target.closest('.tabs,.chips,.ttabs,.radmap')) return;
+  if (e.target.closest('.tabs,.chips,.ttabs,.radmap,.normap')) return;
   const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if (Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.6) show(cur + (dx<0?1:-1));
 }, {passive:true});
 addEventListener('hashchange', () => { const k = names.indexOf(location.hash.slice(1)); if (k>=0) show(k,false); });
 
 /* ---------- quick links ---------- */
-const Q = [['essen','Essen','fish','14 Restaurants + Frühstück'],['einkauf','Einkaufen','shop','Feiertags-Öffnungszeiten'],['silvester','Silvester','fireworks','Feuerwerk-Regeln'],['ausfluege','Ausflüge','dune','Düne, Grenen & Indoor'],['wetter','Wetter','weather','Wind, Licht, Regen'],['touren','Touren','harbor','5 Tagespläne']];
-const QP = {essen:'skagenhavn', einkauf:'skagen26', ausfluege:'raabjerg', wetter:'grenen2', touren:'kirke'};
+const Q = [['essen','Essen','fish','14 Restaurants + Frühstück'],['einkauf','Einkaufen','shop','Feiertags-Öffnungszeiten'],['silvester','Silvester','fireworks','Feuerwerk-Regeln'],['ausfluege','Ausflüge','dune','Düne, Grenen & Indoor'],['wetter','Wetter','weather','Wind, Licht, Regen'],['touren','Touren','harbor','5 Tagespläne'],['norwegen','Norwegen','harbor','Fähre ab Hirtshals']];
+const QP = {essen:'skagenhavn', einkauf:'skagen26', ausfluege:'raabjerg', wetter:'grenen2', touren:'kirke', norwegen:'nor_superspeed'};
 $('#quick').innerHTML = Q.map(([n,t,k,s],i) => `<button class="qk rev" style="--i:${i}" data-go="${names.indexOf(n)}">${D.ph[QP[n]] ? `<img src="${esc(D.ph[QP[n]].src)}" alt="" loading="lazy">` : ill(k)}<b>${t}</b><span>${s}</span></button>`).join('');
 
 /* ---------- cards ---------- */
 function card(x,i){
   return `<button class="c rev ${x.status==='closed'?'closed':''}" style="--i:${i%12}" data-open="${esc(x.id)}" data-tags="${esc(x.tags.join('|'))}">
-  <div class="pic">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy">`:ill(x.img)}<span class="km">${x.km} km</span></div>
+  <div class="pic">${x.photo?`<img src="${esc(x.photo)}" alt="" loading="lazy">`:ill(x.img)}<span class="km">${x.fk ? esc(x.fk) : x.km+' km'}</span></div>
   <div class="bd"><div class="tg">${x.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div><h3>${esc(x.name)}</h3>
-  <div class="meta">${esc(x.town)} · ca. ${x.min} Min. ${badge(x.status)}</div>
+  <div class="meta">${esc(x.town)} · ${x.fm ? esc(x.fm) : 'ca. '+x.min+' Min.'} ${badge(x.status)}</div>
   ${x.price?`<div class="meta">${esc(x.price)}</div>`:''}<p class="tip">${esc(x.tip)}</p><span class="more">Details, QR & Route →</span></div></button>`;
 }
 function fill(id, list){ $(id).innerHTML = list.map(card).join(''); }
@@ -385,6 +435,7 @@ fill('#g-essen', essen);
 fill('#g-einkauf', D.items.filter(x => x.kind==='einkauf'));
 fill('#g-fw', D.items.filter(x => x.kind==='fw'));
 fill('#g-ausflug', D.items.filter(x => x.kind==='ausflug'));
+fill('#g-nor', D.items.filter(x => x.kind==='norwegen'));
 const FILT = {essen:['Alle','Fisch','Steak','Meerblick','Regional','Buffet','Frühstück','Günstig'], ausflug:['Alle','Gratis','Indoor','Kinder','Natur','Kultur','Strand','Schwimmen','Bowling']};
 $$('.chips').forEach(box => {
   const k = box.dataset.for, grid = k==='essen' ? '#g-essen' : '#g-ausflug';
@@ -406,7 +457,7 @@ let lastFocus = null;
 function openSheet(id){
   const x = byId[id]; if (!x) return;
   lastFocus = document.activeElement;
-  const rows = [['Adresse',esc(x.addr)],['Anfahrt',`ca. ${x.km} km · ca. ${x.min} Min. mit dem Auto ab Jerup`],['Zeiten',`${esc(x.hours)} ${badge(x.status)}`]];
+  const rows = [['Adresse',esc(x.addr)],['Anfahrt', x.anf ? esc(x.anf) : `ca. ${x.km} km · ca. ${x.min} Min. mit dem Auto ab Jerup`],['Zeiten',`${esc(x.hours)} ${badge(x.status)}`]];
   if (x.price) rows.push(['Preise',esc(x.price)]);
   if (x.rating && x.rating!=='—') rows.push(['Bewertung',esc(x.rating)]);
   if (x.g12 && x.g12!=='—') rows.push(['Gruppen',esc(x.g12)]);
@@ -454,6 +505,33 @@ function trip(i){
 }
 $('#ttabs').addEventListener('click', e => { const b = e.target.closest('[data-trip]'); if (b) trip(+b.dataset.trip); });
 trip(0);
+
+/* ---------- norwegen ---------- */
+{
+const N = D.nor;
+const hp = D.ph.nor_superspeed;
+if (hp) $('#nhero').insertAdjacentHTML('afterbegin', `<img src="${esc(hp.src)}" alt=""><span class="cr">${esc(hp.cred)}</span>`);
+$('#nfacts').innerHTML = [['40 Min.','Jerup → Fährhafen Hirtshals'],['3¼ Std.','schnellste Fähre nach Kristiansand'],['ca. 2 Std.','in Kristiansand beim Tagesausflug'],[`${String(N.rate).replace('.',',')} NOK`,'≈ 1 Euro (Mitte Dez. 2026)']]
+  .map(([a,b],i) => `<div class="rev" style="--i:${i}"><b>${a}</b><span>${b}</span></div>`).join('');
+$('#fer').innerHTML = N.ferries.map((f,i) => `<button class="fc rev" style="--i:${i};--c:${f.col}" data-open="${esc(f.id)}">
+  <div class="hd"><small>${esc(f.op)} · ${esc(f.ship)}</small><strong>${esc(f.route)}</strong></div>
+  <div class="bd"><div class="meta">Überfahrt ${esc(f.dur)} ${badge(f.status)}</div>
+  <div class="tt"><div><em>ab Hirtshals</em>${f.out.map(([a,b]) => `<b>${a} → ${b}</b>`).join('')}</div><div><em>zurück ab ${esc(f.route.split('⇄ ')[1])}</em>${f.back.map(([a,b]) => `<b>${a} → ${b}</b>`).join('')}</div></div>
+  <p>${esc(f.valid)}</p><p><b>Preis:</b> ${esc(f.price)}</p><span class="more">QR & Route zum Terminal →</span></div></button>`).join('');
+$('#gone').innerHTML = N.gone.map(([a,b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join('');
+$('#ntips').innerHTML = N.tips.map(([h,l],i) => `<div class="box rev" style="--i:${i}"><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+const NP = ['cl-krs','posebyen',''], NI = ['harbor','church','forest'];
+$('#ntabs').innerHTML = N.plans.map((p,i) => `<button class="chip" aria-pressed="${i===0}" data-np="${i}">${esc(p.title)}</button>`).join('');
+function nplan(i){
+  const p = N.plans[i], ph = NP[i] && byId[NP[i]] && byId[NP[i]].photo;
+  $$('#ntabs .chip').forEach((c,k) => c.setAttribute('aria-pressed', k===i));
+  $('#nplan').innerHTML = `<div class="trip nplan"><div>${ph ? `<img class="ill" src="${esc(ph)}" alt="">` : ill(NI[i])}</div><div><span class="ntag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p class="when">${esc(p.when)}</p><p class="note">${esc(p.note)}</p>
+  <ol class="tl">${p.stops.map(([t,n,d,id],k) => `<li style="--i:${k}"><b>${esc(t)}</b><span class="dot"></span><div class="s">${id && byId[id] ? `<button data-open="${esc(id)}"><strong>${esc(n)}</strong></button>` : `<strong>${esc(n)}</strong>`}<span>${esc(d)}</span></div></li>`).join('')}</ol></div></div>`;
+}
+$('#ntabs').addEventListener('click', e => { const b = e.target.closest('[data-np]'); if (b) nplan(+b.dataset.np); });
+nplan(0);
+if (RM) $$('.normap animateMotion').forEach(a => a.remove());
+}
 
 /* ---------- sources ---------- */
 $('#src').innerHTML = D.sources.map(([a,b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('');

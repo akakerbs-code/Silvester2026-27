@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jerup Silvester 2026/27</name><description>Alle Orte aus dem Urlaubsführer (Stand 12.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description><Style id="s0"><IconStyle><color>ff2f43b8</color></IconStyle></Style><Style id="s1"><IconStyle><color>ff2f8ad7</color></IconStyle></Style><Style id="s2"><IconStyle><color>ff7a6f2f</color></IconStyle></Style><Style id="s3"><IconStyle><color>ff4f7f3f</color></IconStyle></Style><Style id="s4"><IconStyle><color>ffc25c8a</color></IconStyle></Style><Folder><name>Start</name><Placemark><name>Jerup</name><Point><coordinates>10.4185,57.5215,0</coordinates></Point></Placemark></Folder><Folder><name>Restaurants</name><Placemark><name>Skagen Fiskerestaurant</name><styleUrl>#s0</styleUrl><description>Fiskehuskaj 13, 9990 Skagen
+<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Jerup Silvester 2026/27</name><description>Alle Orte aus dem Urlaubsführer (Stand 19.12.2026). Öffnungszeiten teils unbestätigt – vorher prüfen.</description><Style id="s0"><IconStyle><color>ff2f43b8</color></IconStyle></Style><Style id="s1"><IconStyle><color>ff2f8ad7</color></IconStyle></Style><Style id="s2"><IconStyle><color>ff7a6f2f</color></IconStyle></Style><Style id="s3"><IconStyle><color>ff4f7f3f</color></IconStyle></Style><Style id="s4"><IconStyle><color>ffc25c8a</color></IconStyle></Style><Style id="s5"><IconStyle><color>ff2e2eb0</color></IconStyle></Style><Folder><name>Start</name><Placemark><name>Jerup</name><Point><coordinates>10.4185,57.5215,0</coordinates></Point></Placemark></Folder><Folder><name>Restaurants</name><Placemark><name>Skagen Fiskerestaurant</name><styleUrl>#s0</styleUrl><description>Fiskehuskaj 13, 9990 Skagen
 ca. 28 km / 30 Min. ab Jerup
 Zeiten: Über die Feiertage laut Enjoy Nordjylland geöffnet am 21.–23. und 27.–30.12. An 24.–26.12., 31.12. und 1.1. nicht gelistet – vermutlich geschlossen.
 Preise: Hauptgericht 150–250 DKK (ca. 20–34 €)
@@ -211,4 +211,59 @@ Zeiten: Royal-Fireworks-Händler mit Demo-Abschüssen; Start-Datum 2026 unbestä
 https://royalfireworks.dk/fyrvaerkeri-nordjylland/</description><Point><coordinates>10.49300,57.44450,0</coordinates></Point></Placemark><Placemark><name>thansen Sæby (Verkauf &amp; Abholung)</name><styleUrl>#s4</styleUrl><description>Vandløsvej 4, 9300 Sæby
 ca. 25 km / 25 Min. ab Jerup
 Zeiten: Verkauf und Ausgabe von Online-Bestellungen.
-https://thansen.dk/fyrvaerkeri/sted/saebyfyr</description><Point><coordinates>10.49950,57.33250,0</coordinates></Point></Placemark></Folder></Document></kml>
+https://thansen.dk/fyrvaerkeri/sted/saebyfyr</description><Point><coordinates>10.49950,57.33250,0</coordinates></Point></Placemark></Folder><Folder><name>Norwegen-Ausflug &amp; Fähren</name><Placemark><name>Color Line Hirtshals ⇄ Kristiansand (Terminal Hirtshals)</name><styleUrl>#s5</styleUrl><description>Norgeskajen 2, 9850 Hirtshals
+ca. 32 km / 35 Min. ab Jerup
+Zeiten: Ganzjährig, 2 × täglich je Richtung. Um Weihnachten und Neujahr ändert sich der Fahrplan, an manchen Tagen gibt es nur eine Abfahrt.
+Preise: Fußpassagier ab ca. 24 € pro Person und Strecke, Preise schwanken stark. Kinder 4–15 Jahre meist 50 % günstiger, unter 4 Jahren gratis.
+https://www.colorline.de</description><Point><coordinates>9.96600,57.59450,0</coordinates></Point></Placemark><Placemark><name>Fjord Line Hirtshals ⇄ Kristiansand (Terminal Hirtshals)</name><styleUrl>#s5</styleUrl><description>Containerkajen 4, 9850 Hirtshals
+ca. 33 km / 35 Min. ab Jerup
+Zeiten: Laut Fjord Line gültig vom 21.09. bis 29.12.2026 – für die Tage danach Fahrplan auf fjordline.com prüfen. Die Schnellfähre Fjord FSTR fährt nur März–September.
+Preise: Ab ca. 31 € pro Person und Strecke (dynamisch).
+https://fjordline.com/de</description><Point><coordinates>9.95850,57.59650,0</coordinates></Point></Placemark><Placemark><name>Fiskebrygga</name><styleUrl>#s5</styleUrl><description>Gravane, 4610 Kristiansand, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Fischkai mit Restaurants und Fischmarkt. Die Restaurants haben eigene, im Winter oft kürzere Öffnungszeiten.
+Preise: Kai kostenlos; Restaurants mit norwegischem Preisniveau (deutlich teurer als in Dänemark)
+https://www.visitnorway.de
+Der erste Halt nach der Fähre: Fischsuppe, Krabben und Fischmarkt direkt am Wasser. Von hier startet auch der Stadtspaziergang am Kanal entlang.</description><Point><coordinates>7.99300,58.14310,0</coordinates></Point></Placemark><Placemark><name>Kunstsilo</name><styleUrl>#s5</styleUrl><description>Sjølystveien 8, 4610 Kristiansand, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Ausstellungen Mo, Di, Sa, So 11–17 Uhr, Mi–Fr 11–21 Uhr. An Feiertagen abweichend.
+Preise: Eintritt siehe kunstsilo.no (Studierende frei)
+Tel.: +47 38 07 49 00
+https://www.kunstsilo.no
+Ehemaliger Getreidesilo von 1935, seit 2024 Kunstmuseum mit über 5.500 Werken nordischer Kunst. Der perfekte Plan für einen dunklen, regnerischen Nachmittag. Gleich daneben steht das Konzerthaus Kilden.</description><Point><coordinates>7.99620,58.13980,0</coordinates></Point></Placemark><Placemark><name>Posebyen &amp; Markens gate</name><styleUrl>#s5</styleUrl><description>Posebyen, 4614 Kristiansand, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Frei zugänglich. Die Läden in der Fußgängerzone Markens gate haben normale Öffnungszeiten; am 24. und 31.12. schließen sie früh, am 25./26.12. und 1.1. sind sie zu.
+Preise: Kostenlos
+https://www.visitnorway.de
+Eine der größten Sammlungen alter weißer Holzhäuser in Nordeuropa, direkt neben der Fußgängerzone Markens. Im Dezember mit Weihnachtsbeleuchtung besonders schön.</description><Point><coordinates>7.99250,58.14780,0</coordinates></Point></Placemark><Placemark><name>Christiansholm festning</name><styleUrl>#s5</styleUrl><description>Østre Strandgate 52, 4610 Kristiansand, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Außenanlage frei zugänglich.
+Preise: Kostenlos
+https://www.visitnorway.de
+Runde Festung von 1672 an der Strandpromenade. Von hier geht der Blick über den Hafen und den Stadtstrand Bystranda.</description><Point><coordinates>8.00030,58.14400,0</coordinates></Point></Placemark><Placemark><name>Dyreparken (Zoo)</name><styleUrl>#s5</styleUrl><description>Dyreparken, 4609 Kardemomme By, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Laut Dyreparken jeden Tag im Jahr geöffnet. Im Winter ist das Programm kleiner; Uhrzeiten siehe Website.
+Preise: Eintritt siehe dyreparken.no
+Tel.: +47 97 05 97 00
+https://www.dyreparken.no
+Über 100 Tierarten und Norwegens größte Familienattraktion. Im Winter ist es ruhig, und Tiger und Kamele tragen dickes Winterfell. Eher etwas für den zweiten Tag mit Übernachtung.</description><Point><coordinates>8.13300,58.18450,0</coordinates></Point></Placemark><Placemark><name>Larvik</name><styleUrl>#s5</styleUrl><description>Revet 8, 3263 Larvik, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Hafenstadt am Larviksfjord, das Color-Line-Terminal liegt ca. 2 km vom Zentrum.
+Tel.: +47 22 94 42 00
+https://www.visitnorway.de
+Ruhige Stadt am Fjord. Lohnt sich als Ausgangspunkt für Bøkeskogen und Stavern, wenn ihr übernachtet.</description><Point><coordinates>10.03350,59.05050,0</coordinates></Point></Placemark><Placemark><name>Bøkeskogen</name><styleUrl>#s5</styleUrl><description>Bøkeskogen, 3264 Larvik, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Frei zugänglich.
+Preise: Kostenlos
+https://www.visitnorway.de
+Der nördlichste Buchenwald der Welt, direkt am Stadtrand. Im Winter ein ruhiger Spaziergang mit Blick auf den Farrisvatnet-See.</description><Point><coordinates>10.02800,59.06100,0</coordinates></Point></Placemark><Placemark><name>Stavern</name><styleUrl>#s5</styleUrl><description>Stavern, 3290 Larvik, Norwegen
+Norwegen – Anreise mit der Fähre ab Hirtshals
+Zeiten: Frei zugänglich.
+Preise: Kostenlos
+https://www.visitnorway.de
+Kleiner Küstenort mit weißen Holzhäusern und der alten Marinebasis Fredriksvern. Im Winter sehr ruhig, gut für einen Spaziergang am Wasser.</description><Point><coordinates>10.03500,59.00000,0</coordinates></Point></Placemark><Placemark><name>Nordsøen Oceanarium</name><styleUrl>#s5</styleUrl><description>Willemoesvej 2, 9850 Hirtshals
+ca. 31 km / 35 Min. ab Jerup
+Zeiten: Laut Enjoy Nordjylland geschlossen am 19.–23.12., 25.12. und 31.12.; am 24.12. 9:30–13:00 Uhr. An den übrigen Tagen geöffnet, Uhrzeiten siehe Website.
+Preise: Eintritt siehe Website
+https://www.nordsoenoceanarium.dk
+Liegt rund 1 km vom Fährhafen. Gut, wenn ihr vor der Abfahrt Zeit habt, zum Beispiel vor der Mittagsfähre um 12:15: Robbenfütterung und Taucher im riesigen Becken. Auch ohne Norwegen-Fahrt ein guter Regentag-Ausflug.</description><Point><coordinates>9.98000,57.58660,0</coordinates></Point></Placemark></Folder></Document></kml>

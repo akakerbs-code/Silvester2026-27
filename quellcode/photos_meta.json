@@ -308,5 +308,55 @@
   "lic": "CC BY-SA 4.0",
   "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Islander61\" title=\"User:Islander61\">Islander61</a>",
   "desc": "West coast at Gammel Skagen, Denmark, December 2019"
+ },
+ "nor_superspeed": {
+  "title": "File:9374519 Superspeed 1 in Hirtshals (2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/9374519_Superspeed_1_in_Hirtshals_%282%29.jpg/1280px-9374519_Superspeed_1_in_Hirtshals_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:9374519_Superspeed_1_in_Hirtshals_(2).jpg",
+  "w": 4096,
+  "h": 2304,
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Vasmar1\" title=\"User:Vasmar1\">Marius Vassnes</a>",
+  "desc": "Superspeed 1 Color Line in Hirtshals"
+ },
+ "nor_kunstsilo": {
+  "title": "File:Kunstsilo mai 2024 (2).jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kunstsilo_mai_2024_%282%29.jpg/1280px-Kunstsilo_mai_2024_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Kunstsilo_mai_2024_(2).jpg",
+  "w": 1366,
+  "h": 2048,
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Knut_Arne_Gjertsen\" title=\"User:Knut Arne Gjertsen\">Knut Arne Gjertsen</a>",
+  "desc": "Kunstsilo slik den så ut ved åpningen i mai 2024"
+ },
+ "nor_posebyen": {
+  "title": "File:Posebyen i Kristiansand.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Posebyen_i_Kristiansand.jpg/1280px-Posebyen_i_Kristiansand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Posebyen_i_Kristiansand.jpg",
+  "w": 2048,
+  "h": 1367,
+  "lic": "CC BY-SA 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Knut_Arne_Gjertsen\" title=\"User:Knut Arne Gjertsen\">Knut Arne Gjertsen</a>",
+  "desc": "Posebyen i Kristiansand"
+ },
+ "nor_christiansholm": {
+  "title": "File:Kristiansand - Christiansholm Fortress.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Kristiansand_-_Christiansholm_Fortress.jpg/1280px-Kristiansand_-_Christiansholm_Fortress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Kristiansand_-_Christiansholm_Fortress.jpg",
+  "w": 3908,
+  "h": 2746,
+  "lic": "CC BY 4.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Indies1\" title=\"User:Indies1\">P. Hughes</a>",
+  "desc": "Christiansholm Fortress, a historic coastal fortification located in Kristiansand, Norway"
+ },
+ "nor_dyrepark": {
+  "title": "File:Bk Llama, Kristiansand Zoo, Norway.jpg",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bk_Llama%2C_Kristiansand_Zoo%2C_Norway.jpg/1280px-Bk_Llama%2C_Kristiansand_Zoo%2C_Norway.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Bk_Llama,_Kristiansand_Zoo,_Norway.jpg",
+  "w": 2816,
+  "h": 2112,
+  "lic": "CC BY-SA 3.0",
+  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Bjelleklang\" title=\"User:Bjelleklang\">Bjelleklang</a>",
+  "desc": "Closeup of a <a href=\"https://en.wikipedia.org/wiki/Llama\" class=\"extiw\" title=\"w:Llama\">Llama</a> from <a href=\"https://en.wikipedia.org/wiki/Dyreparken\" class=\"extiw\" title=\"w:Dyreparken\">Kristiansa"
  }
 }

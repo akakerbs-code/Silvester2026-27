@@ -3,7 +3,7 @@ import base64, html, io, urllib.parse
 import segno
 import data, art
 
-NATURE = {"raabjerg", "grenen", "kirke", "jerupstrand", "palme", "dyrehave"}
+NATURE = {"raabjerg", "grenen", "kirke", "jerupstrand", "palme", "dyrehave", "posebyen", "bokeskogen", "stavern", "larvik", "fiskebrygga"}
 
 def esc(s):
     return html.escape(s or "", quote=True)

@@ -9,17 +9,22 @@ def badge(status):
     return f'<span class="st {c}">{t}</span>'
 
 def pic(x, km):
+    km = km if isinstance(km, str) else f"{km} km"
     p = PH.photo(x["id"])
     if p:
         k, cap = p
-        return f'<div class="pic ph"><img src="file://{PH.IMG}/{k}.jpg" alt=""><span class="km">{km} km</span><span class="cap">{esc(cap)} · {esc(PH.credit_short(k))}</span></div>'
-    return f'<div class="pic">{art.ILL[x["img"]]()}<span class="km">{km} km</span></div>'
+        return f'<div class="pic ph"><img src="file://{PH.IMG}/{k}.jpg" alt=""><span class="km">{km}</span><span class="cap">{esc(cap)} · {esc(PH.credit_short(k))}</span></div>'
+    return f'<div class="pic">{art.ILL[x["img"]]()}<span class="km">{km}</span></div>'
 
 def card(x, show_price=True):
     km, mins = data.dist(x["lat"], x["lon"])
     w = web_url(x.get("web", ""))
     rows = [f'<div class="row"><b>Adresse</b><span>{esc(x["addr"])}</span></div>']
-    rows.append(f'<div class="row"><b>Anfahrt</b><span>ca. {km} km · ca. {mins} Min. mit dem Auto ab Jerup</span></div>')
+    if x.get("ferry") and x["lat"] > 58:
+        rows.append(f'<div class="row"><b>Anfahrt</b><span>Fähre ab Hirtshals · {esc(x["ferry"])}</span></div>')
+        km = "Norwegen"
+    else:
+        rows.append(f'<div class="row"><b>Anfahrt</b><span>ca. {km} km · ca. {mins} Min. mit dem Auto ab Jerup</span></div>')
     rows.append(f'<div class="row"><b>Zeiten</b><span>{esc(x["hours"])} {badge(x["status"])}</span></div>')
     if show_price and x.get("price"):
         rows.append(f'<div class="row"><b>Preise</b><span>{esc(x["price"])}</span></div>')
@@ -83,9 +88,9 @@ COVERART = (f'<div class="cvph"><img src="file://{PH.IMG}/{_ck}.jpg" alt=""><div
 pages.append(f'''<section class="page cover"><div class="cvart">{COVERART}</div>
 <div class="cvtext"><p class="kick">Nordjütland · Dänemark · Umkreis 30 km</p>
 <h1>Jerup<br><span>Silvester 2026/27</span></h1>
-<p class="lead">Urlaubsführer für Nordjütland – Restaurants, Einkaufen, Feuerwerk, Ausflüge und Wetter im Umkreis von 30 km.</p>
-<ol class="toc"><li><b>Auf einen Blick</b><span>2</span></li><li><b>Restaurants & Frühstück</b><span>3</span></li><li><b>Einkaufen & Feiertage</b><span>8</span></li><li><b>Silvester & Feuerwerk</b><span>10</span></li><li><b>Sehenswertes & Aktivitäten</b><span>12</span></li><li><b>Wetter & Tagesausflüge</b><span>16</span></li><li><b>Quellen & Bildnachweise</b><span>18</span></li></ol>
-<p class="stand">Recherchestand: 12. Dezember 2026 · Preise: 1 € ≈ 7,46 DKK</p></div></section>''')
+<p class="lead">Urlaubsführer für Nordjütland – Restaurants, Einkaufen, Feuerwerk, Ausflüge und Wetter im Umkreis von 30 km – dazu ein Fährausflug nach Norwegen.</p>
+<ol class="toc"><li><b>Auf einen Blick</b><span>2</span></li><li><b>Restaurants & Frühstück</b><span>3</span></li><li><b>Einkaufen & Feiertage</b><span>8</span></li><li><b>Silvester & Feuerwerk</b><span>10</span></li><li><b>Sehenswertes & Aktivitäten</b><span>12</span></li><li><b>Wetter & Tagesausflüge</b><span>16</span></li><li><b>Ausflug nach Norwegen</b><span>18</span></li><li><b>Quellen & Bildnachweise</b><span>22</span></li></ol>
+<p class="stand">Recherchestand: 12. Dezember 2026, Norwegen-Kapitel: 19. Dezember 2026 · Preise: 1 € ≈ 7,46 DKK · 1 € ≈ 10,7 NOK</p></div></section>''')
 
 # --- Overview
 pts = []
@@ -155,11 +160,31 @@ def _rq(t):
 trips = "".join(f'<div class="trip"><div class="trh"><div><h3>{esc(t["title"])}</h3><p class="when">{esc(t["when"])}</p></div>{_rq(t)}</div><ol>' + "".join(f'<li><b>{a}</b><span><strong>{esc(b)}</strong> – {esc(c)}</span></li>' for a, b, c in t["stops"]) + '</ol></div>' for t in data.DAYTRIPS)
 pages.append(page(f'<div class="trips">{trips}</div><p class="small">Alle Uhrzeiten sind Vorschläge. Öffnungszeiten vor Ort prüfen, siehe Kennzeichnung bei den einzelnen Zielen.</p>', "", "Abwechslungsreiche Tagesausflüge", nxt(), "Fünf Pläne für die Gruppe"))
 
+
+# --- Norwegen
+import norway as NO
+_fer = "".join(f"""<div class="fer" style="--c:{f['col']}"><div class="fhd"><b>{esc(f['op'])}</b><span>{esc(f['route'])}</span></div>
+<div class="fbd"><p class="fship">{esc(f['ship'])} · {esc(f['dur'])} {badge(f['status'])}</p>
+<table class="ftt"><tr><th>ab Hirtshals</th><th>zurück ab {esc(f['route'].split('⇄ ')[1])}</th></tr><tr><td>{'<br>'.join(f'{a} → {b}' for a, b in f['out'])}</td><td>{'<br>'.join(f'{a} → {b}' for a, b in f['back'])}</td></tr></table>
+<p>{esc(f['valid'])}</p><p><b>Preis:</b> {esc(f['price'])} <b>Check-in:</b> {esc(f['checkin'])}</p></div>
+<a class="qrw" href="{esc(maps_url(dict(id=f['id'], name=f['op']+' Terminal', addr=f['terminal'])))}">{qr_svg(maps_url(dict(id=f['id'], name=f['op']+' Terminal', addr=f['terminal'])))}<small>Terminal</small></a></div>""" for f in NO.FERRIES)
+_gone = "".join(f'<li><b>{esc(a)}:</b> {esc(b)}</li>' for a, b in NO.GONE)
+_nf = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in (("40 Min.", "Jerup → Fährhafen Hirtshals"), ("3¼ Std.", "schnellste Fähre nach Kristiansand"), ("ca. 2 Std.", "in Kristiansand beim Tagesausflug"), (f"{NO.NOK_PER_EUR:.1f} NOK".replace(".", ","), "≈ 1 Euro (Mitte Dez. 2026)")))
+pages.append(page(f"""<div class="ntop"><div class="nmap">{NO.nor_map(False)}<p class="small">Eigene Kartenskizze, nicht maßstabsgetreu.</p></div><div><div class="nfacts">{_nf}</div><div class="box nkurz"><h3>Kurz gesagt</h3><p>Von Hirtshals, rund 40 Minuten von Jerup, fahren Fähren nach Kristiansand und Larvik. Sie kommen im Winter erst mittags oder nachmittags in Norwegen an.</p><p>Bis zum 29.12. geht ein echter Tagesausflug: <b>Fjord Line hin um 09:30</b> (an 13:25) und <b>Color Line zurück um 16:30</b> (an 19:45). Dann bleiben rund 2 Stunden in Kristiansand. Schöner ist eine Übernachtung. Nicht an 24.–26.12., 31.12. und 1.1. planen.</p></div></div></div>
+<h4>Fährverbindungen ab Hirtshals</h4>{_fer}
+<div class="gone"><h4>Gibt es nicht (mehr)</h4><ul>{_gone}</ul></div>""", "", "Ausflug nach Norwegen", nxt(), "Mit der Fähre über das Skagerrak"))
+_pl = "".join(f"""<div class="trip"><div class="trh"><div><p class="ptag">{esc(p['tag'])}</p><h3>{esc(p['title'])}</h3><p class="when">{esc(p['when'])}</p></div></div><p class="pnote">{esc(p['note'])}</p><ol>""" + "".join(f'<li><b>{a}</b><span><strong>{esc(b)}</strong> – {esc(c)}</span></li>' for a, b, c, _ in p["stops"]) + "</ol></div>" for p in NO.PLANS)
+_tips = "".join(f'<div class="box"><h3>{esc(h)}</h3><ul>{"".join(f"<li>{esc(t)}</li>" for t in l)}</ul></div>' for h, l in NO.TIPS)
+pages.append(page(f'<div class="trips ntrips">{_pl}</div><h4>Gut zu wissen</h4><div class="ntips">{_tips}</div>', "", "So klappt der Norwegen-Ausflug", nxt(), "Drei Varianten"))
+_nitems = [x for x in NO.ITEMS if x["id"] != "larvik"]
+for i, ch in enumerate(grid(_nitems, 4)):
+    pages.append(page(ch, "", "Was ihr in Norwegen machen könnt" + (" (Forts.)" if i else ""), nxt(), "Kristiansand · Larvik · Hirtshals"))
+
 # --- Sources
-_all_ids = [x["id"] for x in data.RESTAURANTS + data.BREAKFAST + data.SHOPS + data.SIGHTS]
+_all_ids = [x["id"] for x in data.RESTAURANTS + data.BREAKFAST + data.SHOPS + data.SIGHTS + NO.ITEMS + NO.FERRIES]
 CRED = "".join(f'<li><b>{esc(PH.credit(k)["title"])}</b><span>{esc(PH.credit(k)["artist"][:60])} · {esc(PH.credit(k)["lic"])} · <a href="{esc(PH.credit(k)["url"])}">Commons-Seite</a></span></li>' for k in PH.used_keys(_all_ids))
-src = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in T.SOURCES)
-pages.append(page(f'''<ul class="src">{src}</ul><div class="note"><h4>Wichtige Hinweise</h4><p>Alle Angaben wurden am 12.12.2026 anhand von Internetquellen geprüft. Öffnungszeiten über Weihnachten und Neujahr veröffentlichen viele Betriebe erst kurzfristig – alles, was nicht ausdrücklich bestätigt ist, ist als <span class="st st-uc">Zeiten unbestätigt</span> gekennzeichnet. Bewertungen stammen aus Drittportalen und können sich ändern. Entfernungen sind berechnet (Luftlinie × Straßenfaktor). Fotos stammen von Wikimedia Commons (freie Lizenzen, siehe Bildnachweise) und zeigen teils Sommeraufnahmen oder die Umgebung eines Ortes; wo kein passendes Foto existiert, ist eine eigene Illustration abgebildet.</p><p>Dieser Führer ersetzt keine Rechtsberatung – maßgeblich sind die Regeln von borger.dk und der Frederikshavn Kommune.</p></div>''', "", "Quellen & Hinweise", nxt(), "Stand 12.12.2026"))
+src = "".join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in T.SOURCES + NO.SOURCES)
+pages.append(page(f'''<ul class="src">{src}</ul><div class="note"><h4>Wichtige Hinweise</h4><p>Alle Angaben wurden am 12.12.2026 anhand von Internetquellen geprüft, das Norwegen-Kapitel am 19.12.2026. Öffnungszeiten über Weihnachten und Neujahr veröffentlichen viele Betriebe erst kurzfristig – alles, was nicht ausdrücklich bestätigt ist, ist als <span class="st st-uc">Zeiten unbestätigt</span> gekennzeichnet. Bewertungen stammen aus Drittportalen und können sich ändern. Entfernungen sind berechnet (Luftlinie × Straßenfaktor). Fotos stammen von Wikimedia Commons (freie Lizenzen, siehe Bildnachweise) und zeigen teils Sommeraufnahmen oder die Umgebung eines Ortes; wo kein passendes Foto existiert, ist eine eigene Illustration abgebildet.</p><p>Dieser Führer ersetzt keine Rechtsberatung – maßgeblich sind die Regeln von borger.dk und der Frederikshavn Kommune.</p></div>''', "", "Quellen & Hinweise", nxt(), "Stand 19.12.2026"))
 pages.append(page(f'<p class="intro">Alle Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen (CC0, Public Domain, CC BY, CC BY-SA). Bearbeitung: verkleinert und zugeschnitten. Lizenztexte: creativecommons.org/licenses.</p><ul class="src cred">{CRED}</ul>', "", "Bildnachweise", nxt(), "Fotos"))
 
 CSS = open("pdf.css").read()
